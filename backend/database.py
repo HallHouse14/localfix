@@ -12,10 +12,23 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Database URL - will be set to Supabase Postgres URL
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/bidroom")
+# Database URL - REQUIRED from environment (Supabase Postgres)
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine = create_engine(DATABASE_URL, echo=True)
+if not DATABASE_URL:
+    raise ValueError(
+        "DATABASE_URL environment variable is required.\n"
+        "Please set it to your Supabase Postgres connection string:\n"
+        "postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres"
+    )
+
+# Validate DATABASE_URL format
+if not DATABASE_URL.startswith("postgresql://"):
+    raise ValueError(
+        f"Invalid DATABASE_URL format. Expected postgresql:// connection string, got: {DATABASE_URL[:20]}..."
+    )
+
+engine = create_engine(DATABASE_URL, echo=False, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 

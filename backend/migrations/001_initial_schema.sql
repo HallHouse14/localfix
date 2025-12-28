@@ -139,11 +139,14 @@ CREATE TABLE bids (
     contractor_id UUID NOT NULL REFERENCES contractors(id) ON DELETE CASCADE,
     amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
     submitted_at TIMESTAMPTZ DEFAULT NOW(),
-    is_current BOOLEAN DEFAULT TRUE,
-    
-    -- Only one current bid per contractor per room
-    UNIQUE(room_id, contractor_id, is_current) WHERE is_current = TRUE
+    is_current BOOLEAN DEFAULT TRUE
 );
+
+-- Create partial unique index for current bids
+-- Only one current bid per contractor per room
+CREATE UNIQUE INDEX uniq_current_bid_per_contractor_per_room
+    ON bids(room_id, contractor_id)
+    WHERE is_current = TRUE;
 
 CREATE INDEX idx_bids_room ON bids(room_id);
 CREATE INDEX idx_bids_contractor ON bids(contractor_id);

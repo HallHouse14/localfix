@@ -1084,6 +1084,167 @@ async def run_room_timer(room_id: str, ends_at: datetime):
             del active_timers[room_id]
 
 # ============================================================================
+# LEGAL ENDPOINTS
+# ============================================================================
+
+CURRENT_TERMS_VERSION = "1.0"
+CURRENT_PRIVACY_VERSION = "1.0"
+CURRENT_CONTRACTOR_ACK_VERSION = "1.0"
+
+@api_router.get("/legal/terms")
+async def get_terms_of_service():
+    """Get current Terms of Service"""
+    try:
+        terms_path = ROOT_DIR / "legal_terms.txt"
+        with open(terms_path, "r") as f:
+            content = f.read()
+        return {
+            "version": CURRENT_TERMS_VERSION,
+            "content": content,
+            "effective_date": "2025-01-01"
+        }
+    except Exception as e:
+        logger.error(f"Error loading terms: {e}")
+        raise HTTPException(status_code=500, detail="Failed to load terms")
+
+@api_router.get("/legal/privacy")
+async def get_privacy_policy():
+    """Get current Privacy Policy"""
+    try:
+        privacy_path = ROOT_DIR / "legal_privacy.txt"
+        with open(privacy_path, "r") as f:
+            content = f.read()
+        return {
+            "version": CURRENT_PRIVACY_VERSION,
+            "content": content,
+            "effective_date": "2025-01-01"
+        }
+    except Exception as e:
+        logger.error(f"Error loading privacy policy: {e}")
+        raise HTTPException(status_code=500, detail="Failed to load privacy policy")
+
+@api_router.get("/legal/contractor-acknowledgment")
+async def get_contractor_acknowledgment():
+    """Get Contractor Responsibility Acknowledgment"""
+    try:
+        ack_path = ROOT_DIR / "legal_contractor_acknowledgment.txt"
+        with open(ack_path, "r") as f:
+            content = f.read()
+        return {
+            "version": CURRENT_CONTRACTOR_ACK_VERSION,
+            "content": content,
+            "effective_date": "2025-01-01"
+        }
+    except Exception as e:
+        logger.error(f"Error loading contractor acknowledgment: {e}")
+        raise HTTPException(status_code=500, detail="Failed to load contractor acknowledgment")
+
+class LegalAcceptance(BaseModel):
+    terms_accepted: bool = False
+    privacy_accepted: bool = False
+    contractor_acknowledgment_accepted: bool = False
+
+@api_router.post("/legal/accept")
+async def accept_legal_agreements(
+    token: str,
+    acceptance: LegalAcceptance,
+    db: Session = Depends(get_db)
+):
+    """Log user's acceptance of legal agreements"""
+    user_data = decode_token(token)
+    user = db.query(User).filter_by(id=user_data["user_id"]).first()
+    
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    from database import LegalAgreement
+    
+    now = datetime.utcnow()
+    
+    # Update user legal fields
+    if acceptance.terms_accepted:
+        user.terms_accepted = True
+        user.terms_accepted_at = now
+        user.terms_version = CURRENT_TERMS_VERSION
+        
+        # Log agreement
+        agreement = LegalAgreement(
+            id=str(uuid.uuid4()),
+            user_id=user.id,
+            agreement_type="terms",
+            version=CURRENT_TERMS_VERSION,
+            accepted_at=now
+        )
+        db.add(agreement)
+    
+    if acceptance.privacy_accepted:
+        user.privacy_accepted = True
+        user.privacy_accepted_at = now
+        user.privacy_version = CURRENT_PRIVACY_VERSION
+        
+        # Log agreement
+        agreement = LegalAgreement(
+            id=str(uuid.uuid4()),
+            user_id=user.id,
+            agreement_type="privacy",
+            version=CURRENT_PRIVACY_VERSION,
+            accepted_at=now
+        )
+        db.add(agreement)
+    
+    if acceptance.contractor_acknowledgment_accepted and user.role == UserRole.CONTRACTOR:
+        user.contractor_acknowledgment_accepted = True
+        user.contractor_acknowledgment_at = now
+        
+        # Log agreement
+        agreement = LegalAgreement(
+            id=str(uuid.uuid4()),
+            user_id=user.id,
+            agreement_type="contractor_acknowledgment",
+            version=CURRENT_CONTRACTOR_ACK_VERSION,
+            accepted_at=now
+        )
+        db.add(agreement)
+    
+    db.commit()
+    
+    return {"status": "accepted", "timestamp": now.isoformat()}
+
+@api_router.get("/legal/status")
+async def get_legal_status(token: str, db: Session = Depends(get_db)):
+    """Get user's legal acceptance status"""
+    user_data = decode_token(token)
+    user = db.query(User).filter_by(id=user_data["user_id"]).first()
+    
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    status = {
+        "terms_accepted": user.terms_accepted or False,
+        "terms_version": user.terms_version,
+        "terms_accepted_at": user.terms_accepted_at.isoformat() if user.terms_accepted_at else None,
+        "privacy_accepted": user.privacy_accepted or False,
+        "privacy_version": user.privacy_version,
+        "privacy_accepted_at": user.privacy_accepted_at.isoformat() if user.privacy_accepted_at else None,
+        "current_terms_version": CURRENT_TERMS_VERSION,
+        "current_privacy_version": CURRENT_PRIVACY_VERSION,
+        "needs_acceptance": not (user.terms_accepted and user.privacy_accepted),
+    }
+    
+    # Add contractor-specific status
+    if user.role == UserRole.CONTRACTOR:
+        status["contractor_acknowledgment_accepted"] = user.contractor_acknowledgment_accepted or False
+        status["contractor_acknowledgment_at"] = user.contractor_acknowledgment_at.isoformat() if user.contractor_acknowledgment_at else None
+        status["current_contractor_ack_version"] = CURRENT_CONTRACTOR_ACK_VERSION
+        status["needs_acceptance"] = not (
+            user.terms_accepted and 
+            user.privacy_accepted and 
+            user.contractor_acknowledgment_accepted
+        )
+    
+    return status
+
+# ============================================================================
 # ADMIN ENDPOINTS (Document Verification)
 # ============================================================================
 

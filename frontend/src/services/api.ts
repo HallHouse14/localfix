@@ -129,8 +129,9 @@ class ApiService {
   }
 
   async getCurrentUser() {
+    await this.ensureTokenLoaded();
     if (!this.token) {
-      await this.loadToken();
+      throw new Error('No authentication token');
     }
     return this.request<User>(`/users/me?token=${this.token}`);
   }

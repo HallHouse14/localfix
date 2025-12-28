@@ -200,7 +200,7 @@ class ApiService {
     });
   }
 
-  async def completeContract(contractId: string) {
+  async completeContract(contractId: string) {
     return this.request(`/contracts/${contractId}/complete`, {
       method: 'POST',
       body: JSON.stringify({}),

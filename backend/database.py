@@ -102,7 +102,7 @@ class User(Base):
     contractor_profile = relationship("Contractor", back_populates="user", uselist=False)
     jobs = relationship("Job", back_populates="homeowner")
     messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")
-    legal_agreements = relationship("LegalAgreement", back_populates="user")
+    legal_agreements = relationship("LegalAgreement", back_populates="user", lazy="dynamic")
 
 class Contractor(Base):
     __tablename__ = "contractors"

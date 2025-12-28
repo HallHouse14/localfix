@@ -283,6 +283,20 @@ class PlatformConfig(Base):
     memphis_zip_codes = Column(JSON, nullable=False)  # Array of valid Memphis zip codes
     available_trades = Column(JSON, nullable=False)  # Array of available trades
 
+class LegalAgreement(Base):
+    __tablename__ = "legal_agreements"
+    
+    id = Column(String, primary_key=True)
+    user_id = Column(String, ForeignKey("users.id"), nullable=False)
+    agreement_type = Column(String, nullable=False)  # "terms", "privacy", "contractor_acknowledgment"
+    version = Column(String, nullable=False)
+    accepted_at = Column(DateTime, default=datetime.utcnow)
+    ip_address = Column(String, nullable=True)
+    user_agent = Column(String, nullable=True)
+    
+    # Relationships
+    user = relationship("User", back_populates="legal_agreements")
+
 # Database helper functions
 def get_db():
     """Dependency for getting DB session"""

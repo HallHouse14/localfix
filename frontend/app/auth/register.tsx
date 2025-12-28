@@ -34,8 +34,14 @@ export default function RegisterScreen() {
       return;
     }
 
+    if (!termsAccepted || !privacyAccepted) {
+      Alert.alert('Legal Agreement Required', 'You must accept the Terms of Service and Privacy Policy to continue.');
+      return;
+    }
+
     setLoading(true);
     try {
+      // Register user
       await register({
         name,
         role,
@@ -43,6 +49,13 @@ export default function RegisterScreen() {
         phone: phone || undefined,
         password,
       });
+
+      // Accept legal agreements
+      await api.acceptLegalAgreements({
+        terms_accepted: true,
+        privacy_accepted: true,
+      });
+
       router.replace('/(tabs)');
     } catch (error: any) {
       Alert.alert('Registration Failed', error.message || 'Please try again');

@@ -1,39 +1,90 @@
 // API Service Layer for BidRoom
 import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { LoginCredentials, RegisterData, User, Job, BidRoom, ContractorProfile } from '../types';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
+// Platform-safe storage
+const storage = {
+  async getItem(key: string): Promise<string | null> {
+    if (Platform.OS === 'web') {
+      // Use localStorage on web
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    } else {
+      // Use AsyncStorage on native
+      return AsyncStorage.getItem(key);
+    }
+  },
+  
+  async setItem(key: string, value: string): Promise<void> {
+    if (Platform.OS === 'web') {
+      try {
+        localStorage.setItem(key, value);
+      } catch (error) {
+        console.error('Failed to save to localStorage:', error);
+      }
+    } else {
+      await AsyncStorage.setItem(key, value);
+    }
+  },
+  
+  async removeItem(key: string): Promise<void> {
+    if (Platform.OS === 'web') {
+      try {
+        localStorage.removeItem(key);
+      } catch (error) {
+        console.error('Failed to remove from localStorage:', error);
+      }
+    } else {
+      await AsyncStorage.removeItem(key);
+    }
+  }
+};
+
 class ApiService {
   private baseUrl: string;
   private token: string | null = null;
+  private tokenLoaded: boolean = false;
 
   constructor() {
     this.baseUrl = `${API_URL}/api`;
-    this.loadToken();
+    // Don't load token in constructor - do it lazily when needed
   }
 
-  private async loadToken() {
-    try {
-      const token = await AsyncStorage.getItem('auth_token');
-      this.token = token;
-    } catch (error) {
-      console.error('Failed to load token:', error);
+  private async ensureTokenLoaded() {
+    if (!this.tokenLoaded) {
+      try {
+        this.token = await storage.getItem('auth_token');
+        this.tokenLoaded = true;
+      } catch (error) {
+        console.error('Failed to load token:', error);
+        this.token = null;
+        this.tokenLoaded = true;
+      }
     }
   }
 
   async setToken(token: string) {
     this.token = token;
-    await AsyncStorage.setItem('auth_token', token);
+    this.tokenLoaded = true;
+    await storage.setItem('auth_token', token);
   }
 
   async clearToken() {
     this.token = null;
-    await AsyncStorage.removeItem('auth_token');
+    this.tokenLoaded = true;
+    await storage.removeItem('auth_token');
   }
 
   private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+    await this.ensureTokenLoaded();
+    
     const url = `${this.baseUrl}${endpoint}`;
     
     const headers: HeadersInit = {

@@ -45,6 +45,13 @@
     "plugins": [
       "expo-router",
       [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.bidroom.app",
+          "enableGooglePay": true
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "photosPermission": "BidRoom needs access to your photos to upload job images."
@@ -56,7 +63,6 @@
           "locationWhenInUsePermission": "BidRoom needs your location to verify Memphis service area."
         }
       ],
-      "@stripe/stripe-react-native",
       "expo-font",
       "expo-web-browser"
     ],

@@ -13,8 +13,10 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../src/contexts/AuthContext';
 import { UserRole } from '../../src/types';
+import { api } from '../../src/services/api';
 
 export default function RegisterScreen() {
   const router = useRouter();

@@ -55,7 +55,10 @@
         {
           "locationWhenInUsePermission": "BidRoom needs your location to verify Memphis service area."
         }
-      ]
+      ],
+      "@stripe/stripe-react-native",
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

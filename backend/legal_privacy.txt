@@ -1,0 +1,162 @@
+BIDROOM PRIVACY POLICY
+
+Version 1.0 - Effective Date: January 2025
+
+Last Updated: December 28, 2025
+
+1. INTRODUCTION
+
+BidRoom ("we", "us", "Platform") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.
+
+By using BidRoom, you consent to the practices described in this Privacy Policy.
+
+2. INFORMATION WE COLLECT
+
+2.1 Information You Provide
+- Account information: name, email, phone number
+- Profile information: business name (contractors), service areas, trades
+- Job postings: descriptions, addresses, photos, videos
+- Bids and proposals
+- Messages and communications
+- Payment information (processed by Stripe)
+- Verification documents (contractors): ID, licenses, insurance certificates
+
+2.2 Automatically Collected Information
+- Device information: IP address, browser type, operating system
+- Usage data: pages visited, features used, time spent
+- Location data: GPS coordinates (with permission), ZIP codes
+- Cookies and tracking technologies
+
+2.3 Information from Third Parties
+- Stripe: payment processing data
+- Social media: if you connect accounts
+- Background check providers: contractor verification (future feature)
+
+3. HOW WE USE YOUR INFORMATION
+
+3.1 To Provide Services
+- Facilitate connections between homeowners and contractors
+- Process bids and payments
+- Verify contractor credentials
+- Communicate job details and updates
+- Provide customer support
+
+3.2 To Improve the Platform
+- Analyze usage patterns and trends
+- Develop new features
+- Personalize user experience
+- Conduct research and analytics
+
+3.3 For Safety and Security
+- Prevent fraud and abuse
+- Enforce our Terms of Service
+- Verify identities
+- Resolve disputes
+- Comply with legal obligations
+
+3.4 For Marketing (with consent)
+- Send promotional emails and notifications
+- Provide targeted advertising
+- Announce new features or services
+
+4. HOW WE SHARE YOUR INFORMATION
+
+4.1 With Other Users
+- Homeowners see contractor profiles, verification status, ratings, and bids
+- Contractors see job postings, addresses (when invited), and homeowner contact info (when hired)
+- Bid participants see bid room details and timeline
+
+4.2 With Service Providers
+- Stripe: payment processing
+- AWS/Supabase: cloud hosting and storage
+- Email providers: transactional and marketing emails
+- Analytics providers: usage analysis
+
+4.3 For Legal Compliance
+- In response to subpoenas, court orders, or legal process
+- To protect rights, property, or safety of BidRoom, users, or public
+- To comply with applicable laws and regulations
+
+4.4 Business Transfers
+- In connection with a merger, acquisition, or sale of assets
+
+5. YOUR CHOICES AND RIGHTS
+
+5.1 Account Information
+- You can update your profile information at any time
+- You can request account deletion (subject to legal retention requirements)
+
+5.2 Communications
+- You can opt out of marketing emails via unsubscribe links
+- Transactional emails (job updates, bids) cannot be disabled
+
+5.3 Location Data
+- You can disable location services in device settings
+- Note: Memphis-area verification is required for using the Platform
+
+5.4 Cookies
+- You can control cookies through browser settings
+- Some features may not function properly without cookies
+
+6. DATA RETENTION
+
+We retain your information for as long as necessary to:
+- Provide services
+- Comply with legal obligations
+- Resolve disputes
+- Enforce agreements
+
+Typical retention periods:
+- Active accounts: duration of account + 7 years
+- Job data: 7 years for tax and legal compliance
+- Payment records: 7 years
+- Verification documents: 7 years or as required by law
+
+7. DATA SECURITY
+
+We implement reasonable security measures to protect your information:
+- Encryption in transit (HTTPS/TLS)
+- Encrypted storage for sensitive data
+- Access controls and authentication
+- Regular security audits
+
+However, no system is 100% secure. You are responsible for maintaining the confidentiality of your password.
+
+8. CHILDREN'S PRIVACY
+
+BidRoom is not intended for users under 18 years of age. We do not knowingly collect information from children. If we learn we have collected information from a child under 18, we will delete it promptly.
+
+9. CALIFORNIA PRIVACY RIGHTS
+
+California residents have additional rights under CCPA:
+- Right to know what personal information is collected
+- Right to delete personal information
+- Right to opt out of sale of personal information (we do not sell data)
+- Right to non-discrimination for exercising these rights
+
+To exercise these rights, contact privacy@bidroom.com.
+
+10. INTERNATIONAL USERS
+
+BidRoom operates in the United States. If you are located outside the U.S., your information will be transferred to and processed in the U.S. By using the Platform, you consent to this transfer.
+
+11. CHANGES TO THIS PRIVACY POLICY
+
+We may update this Privacy Policy from time to time. We will notify you of material changes by:
+- Email notification
+- In-app notification
+- Posting updated policy with new effective date
+
+Continued use after changes constitutes acceptance of the updated policy.
+
+12. CONTACT US
+
+For privacy questions or to exercise your rights:
+
+BidRoom Privacy Team
+Email: privacy@bidroom.com
+Address: Memphis, TN
+
+---
+
+BY USING BIDROOM, YOU ACKNOWLEDGE THAT YOU HAVE READ AND UNDERSTOOD THIS PRIVACY POLICY.

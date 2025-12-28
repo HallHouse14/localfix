@@ -1,0 +1,150 @@
+BIDROOM TERMS OF SERVICE
+
+Version 1.0 - Effective Date: January 2025
+
+Last Updated: December 28, 2025
+
+1. ACCEPTANCE OF TERMS
+
+By registering for, accessing, or using BidRoom ("Platform", "Service", "we", "us"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the Platform.
+
+2. MARKETPLACE PLATFORM DISCLAIMER
+
+**IMPORTANT: BidRoom is a marketplace platform only and does not provide contracting services. All contractors on the Platform are independent third parties. BidRoom does not employ, recommend, or endorse any contractor.**
+
+BidRoom facilitates connections between homeowners and contractors but is not a party to any service agreement between them. We do not guarantee:
+- The quality, safety, or legality of services provided by contractors
+- The accuracy of contractor profiles, credentials, or bids
+- The completion of any job or project
+- The resolution of disputes between users
+
+3. USER ROLES AND RESPONSIBILITIES
+
+3.1 HOMEOWNERS
+- You are responsible for accurately describing job requirements
+- You must verify contractor credentials independently
+- You authorize payment at your own risk
+- You are responsible for ensuring contractors have proper licensing and insurance for your jurisdiction
+
+3.2 CONTRACTORS
+- You are an independent contractor, not an employee or agent of BidRoom
+- You are solely responsible for:
+  * Maintaining all required licenses, permits, and insurance
+  * Compliance with all federal, state, and local laws
+  * Quality and safety of all work performed
+  * Obtaining all necessary permits and inspections
+  * All warranties and guarantees related to your work
+- You agree to indemnify and hold harmless BidRoom from any claims, damages, or liabilities arising from your services
+
+4. PLATFORM FEES
+
+4.1 Pay-Per-Win Model
+- Contractors are charged ONLY when hired for a job
+- Platform fee: 10% of contract amount, capped at $200 per job
+- No fees for bidding, browsing, or proposals
+
+4.2 Payment Terms
+- Homeowners authorize payment when hiring a contractor
+- Funds are held and released only upon homeowner confirmation of job completion
+- BidRoom reserves the right to pause or release funds during disputes
+
+5. PAYMENT AUTHORIZATION DISCLAIMER
+
+**Payment authorization does not guarantee work quality, completion, or contractor performance. Funds are released only upon homeowner confirmation of satisfactory completion. You acknowledge that BidRoom is not responsible for work quality or contractor performance.**
+
+6. BID ROOMS
+
+6.1 Live Bidding Rules
+- Minimum 2, maximum 8 contractors per bid room
+- Room duration: 5, 10, or 15 minutes (homeowner choice)
+- Contractors may update bids max once per 10 seconds
+- Server-authoritative timer; no client manipulation
+- Homeowner sees all bids; contractors see only their own bid
+
+6.2 Bid Room Restrictions
+- Only verified contractors may bid
+- Only invited contractors may join bid rooms
+- Bids are binding for the duration of the bid room
+
+7. MEMPHIS, TN SERVICE AREA
+
+BidRoom currently operates exclusively in Memphis, Tennessee metro area. Jobs must be located within approved ZIP codes. Service expansion requires Platform approval.
+
+8. DISPUTE RESOLUTION AND ARBITRATION
+
+8.1 Disputes Between Users
+- BidRoom is not a party to disputes between homeowners and contractors
+- Platform has final authority to pause or release escrowed funds during disputes
+- Users are encouraged to resolve disputes directly
+
+8.2 Disputes with BidRoom
+- Any dispute arising from these Terms or use of the Platform shall be resolved through binding arbitration
+- Arbitration shall be conducted in accordance with the American Arbitration Association rules
+- Venue: Shelby County, Tennessee
+- Governing Law: Tennessee state law
+
+8.3 Class Action Waiver
+**YOU AGREE TO ARBITRATE DISPUTES ON AN INDIVIDUAL BASIS ONLY. YOU WAIVE ANY RIGHT TO PARTICIPATE IN A CLASS ACTION LAWSUIT OR CLASS-WIDE ARBITRATION.**
+
+9. JURISDICTION AND VENUE
+
+These Terms are governed by the laws of the State of Tennessee. Exclusive jurisdiction and venue for any action shall be the state or federal courts located in Shelby County, Tennessee.
+
+10. PROHIBITED CONDUCT
+
+You may not:
+- Provide false or misleading information
+- Circumvent the Platform to transact outside BidRoom
+- Harass, threaten, or abuse other users
+- Violate any applicable laws or regulations
+- Manipulate bids or engage in price fixing
+- Create multiple accounts to abuse the system
+
+11. ACCOUNT TERMINATION
+
+BidRoom reserves the right to suspend or terminate accounts that violate these Terms, engage in fraudulent activity, or pose risks to other users.
+
+12. LIMITATION OF LIABILITY
+
+**TO THE MAXIMUM EXTENT PERMITTED BY LAW, BIDROOM SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM YOUR USE OF THE PLATFORM, INCLUDING BUT NOT LIMITED TO:**
+- Contractor work quality or completion
+- Property damage or personal injury
+- Financial losses from disputes
+- Service interruptions or data loss
+
+**BIDROOM'S TOTAL LIABILITY SHALL NOT EXCEED THE FEES PAID BY YOU IN THE 12 MONTHS PRECEDING THE CLAIM.**
+
+13. WARRANTIES DISCLAIMER
+
+**THE PLATFORM IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. BIDROOM DISCLAIMS ALL WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.**
+
+14. INDEMNIFICATION
+
+You agree to indemnify, defend, and hold harmless BidRoom and its officers, directors, employees, and agents from any claims, damages, losses, or expenses (including attorneys' fees) arising from:
+- Your use of the Platform
+- Your violation of these Terms
+- Your violation of any rights of third parties
+- Services provided or received through the Platform
+
+15. CHANGES TO TERMS
+
+BidRoom reserves the right to modify these Terms at any time. Continued use of the Platform after changes constitutes acceptance of modified Terms. You will be notified of material changes.
+
+16. SEVERABILITY
+
+If any provision of these Terms is found invalid or unenforceable, the remaining provisions shall remain in full force and effect.
+
+17. ENTIRE AGREEMENT
+
+These Terms, together with our Privacy Policy, constitute the entire agreement between you and BidRoom.
+
+18. CONTACT INFORMATION
+
+For questions about these Terms, contact:
+BidRoom Support
+Email: legal@bidroom.com
+Address: Memphis, TN
+
+---
+
+BY CLICKING "I ACCEPT" OR USING THE PLATFORM, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE BOUND BY THESE TERMS OF SERVICE.

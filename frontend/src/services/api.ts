@@ -200,7 +200,7 @@ class ApiService {
     });
   }
 
-  async completeContract(contractId: string) {
+  async def completeContract(contractId: string) {
     return this.request(`/contracts/${contractId}/complete`, {
       method: 'POST',
       body: JSON.stringify({}),
@@ -208,6 +208,37 @@ class ApiService {
         'Authorization': `Bearer ${this.token}`,
       },
     });
+  }
+
+  // Legal endpoints
+  async getLegalTerms() {
+    return this.request<{ version: string; content: string; effective_date: string }>('/legal/terms');
+  }
+
+  async getLegalPrivacy() {
+    return this.request<{ version: string; content: string; effective_date: string }>('/legal/privacy');
+  }
+
+  async getContractorAcknowledgment() {
+    return this.request<{ version: string; content: string; effective_date: string }>('/legal/contractor-acknowledgment');
+  }
+
+  async acceptLegalAgreements(data: {
+    terms_accepted?: boolean;
+    privacy_accepted?: boolean;
+    contractor_acknowledgment_accepted?: boolean;
+  }) {
+    return this.request('/legal/accept', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: {
+        'Authorization': `Bearer ${this.token}`,
+      },
+    });
+  }
+
+  async getLegalStatus() {
+    return this.request(`/legal/status?token=${this.token}`);
   }
 }
 

@@ -1,16 +1,58 @@
-import { Text, View, StyleSheet, Image } from "react-native";
+// Landing screen with role-based navigation
+import React, { useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useAuth } from '../src/contexts/AuthContext';
+import { LinearGradient } from 'expo-linear-gradient';
 
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+export default function IndexScreen() {
+  const router = useRouter();
+  const { user, loading } = useAuth();
 
-export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  useEffect(() => {
+    if (!loading && user) {
+      // Navigate based on role
+      router.replace('/(tabs)');
+    }
+  }, [user, loading]);
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <ActivityIndicator size="large" color="#007AFF" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
+      <View style={styles.hero}>
+        <Text style={styles.logo}>🏗️</Text>
+        <Text style={styles.title}>BidRoom</Text>
+        <Text style={styles.subtitle}>Memphis Local Services Marketplace</Text>
+        <Text style={styles.tagline}>Live bidding for home services</Text>
+      </View>
+
+      <View style={styles.buttons}>
+        <TouchableOpacity
+          style={[styles.button, styles.primaryButton]}
+          onPress={() => router.push('/auth/login')}
+        >
+          <Text style={styles.primaryButtonText}>Sign In</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.button, styles.secondaryButton]}
+          onPress={() => router.push('/auth/register')}
+        >
+          <Text style={styles.secondaryButtonText}>Create Account</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>Serving Memphis, TN</Text>
+        <Text style={styles.footerText}>Plumbing • Electrical • Lawn Care</Text>
+      </View>
     </View>
   );
 }
@@ -18,13 +60,73 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
-    alignItems: "center",
-    justifyContent: "center",
+    backgroundColor: '#F8F9FA',
+    justifyContent: 'space-between',
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  hero: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 60,
+  },
+  logo: {
+    fontSize: 80,
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: '#1A1A1A',
+    marginBottom: 8,
+  },
+  subtitle: {
+    fontSize: 18,
+    color: '#666',
+    marginBottom: 4,
+    textAlign: 'center',
+  },
+  tagline: {
+    fontSize: 16,
+    color: '#999',
+    textAlign: 'center',
+  },
+  buttons: {
+    paddingHorizontal: 20,
+    paddingBottom: 40,
+    gap: 12,
+  },
+  button: {
+    height: 56,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  primaryButton: {
+    backgroundColor: '#007AFF',
+  },
+  secondaryButton: {
+    backgroundColor: '#FFF',
+    borderWidth: 2,
+    borderColor: '#007AFF',
+  },
+  primaryButtonText: {
+    color: '#FFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  secondaryButtonText: {
+    color: '#007AFF',
+    fontSize: 18,
+    fontWeight: '600',
+  },
+  footer: {
+    paddingBottom: 30,
+    alignItems: 'center',
+    gap: 4,
+  },
+  footerText: {
+    fontSize: 14,
+    color: '#999',
   },
 });

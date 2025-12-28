@@ -88,10 +88,21 @@ class User(Base):
     name = Column(String, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow)
     
+    # Legal acceptance tracking
+    terms_accepted = Column(Boolean, default=False)
+    terms_accepted_at = Column(DateTime, nullable=True)
+    terms_version = Column(String, nullable=True)
+    privacy_accepted = Column(Boolean, default=False)
+    privacy_accepted_at = Column(DateTime, nullable=True)
+    privacy_version = Column(String, nullable=True)
+    contractor_acknowledgment_accepted = Column(Boolean, default=False)
+    contractor_acknowledgment_at = Column(DateTime, nullable=True)
+    
     # Relationships
     contractor_profile = relationship("Contractor", back_populates="user", uselist=False)
     jobs = relationship("Job", back_populates="homeowner")
     messages_sent = relationship("Message", foreign_keys="Message.sender_id", back_populates="sender")
+    legal_agreements = relationship("LegalAgreement", back_populates="user")
 
 class Contractor(Base):
     __tablename__ = "contractors"

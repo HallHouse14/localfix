@@ -39,14 +39,24 @@ logger = logging.getLogger(__name__)
 
 # Initialize Supabase
 SUPABASE_URL = os.getenv("SUPABASE_URL", "")
-SUPABASE_KEY = os.getenv("SUPABASE_ANON_KEY", "")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "")
+SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY", "")
+
 supabase: Client = None
-if SUPABASE_URL and SUPABASE_KEY:
+
+# Only initialize if proper URL is provided
+if SUPABASE_URL and SUPABASE_URL.startswith("https://") and SUPABASE_ANON_KEY:
     try:
-        supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
-        logger.info("Supabase client initialized")
+        supabase = create_client(SUPABASE_URL, SUPABASE_ANON_KEY)
+        logger.info(f"Supabase client initialized: {SUPABASE_URL[:30]}...")
     except Exception as e:
-        logger.warning(f"Supabase not configured: {e}")
+        logger.error(f"Failed to initialize Supabase: {e}")
+        supabase = None
+else:
+    logger.warning(
+        "Supabase not configured. Set SUPABASE_URL and SUPABASE_ANON_KEY in .env to enable.\n"
+        "Media uploads will use placeholder URLs until configured."
+    )
 
 # Initialize Stripe
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")

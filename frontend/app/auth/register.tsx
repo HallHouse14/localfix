@@ -159,6 +159,44 @@ export default function RegisterScreen() {
             />
           </View>
 
+          {/* Legal Agreements */}
+          <View style={styles.legalSection}>
+            <Text style={styles.legalTitle}>Legal Agreements</Text>
+            
+            {/* Marketplace Disclaimer */}
+            <View style={styles.disclaimerBox}>
+              <Text style={styles.disclaimerText}>
+                ⚠️ BidRoom is a marketplace platform only and does not provide contracting services. Contractors are independent third parties.
+              </Text>
+            </View>
+
+            {/* Terms Checkbox */}
+            <TouchableOpacity
+              style={styles.checkboxRow}
+              onPress={() => setTermsAccepted(!termsAccepted)}
+            >
+              <View style={[styles.checkbox, termsAccepted && styles.checkboxChecked]}>
+                {termsAccepted && <Ionicons name="checkmark" size={16} color="#FFF" />}
+              </View>
+              <Text style={styles.checkboxLabel}>
+                I accept the <Text style={styles.linkText}>Terms of Service</Text>
+              </Text>
+            </TouchableOpacity>
+
+            {/* Privacy Checkbox */}
+            <TouchableOpacity
+              style={styles.checkboxRow}
+              onPress={() => setPrivacyAccepted(!privacyAccepted)}
+            >
+              <View style={[styles.checkbox, privacyAccepted && styles.checkboxChecked]}>
+                {privacyAccepted && <Ionicons name="checkmark" size={16} color="#FFF" />}
+              </View>
+              <Text style={styles.checkboxLabel}>
+                I accept the <Text style={styles.linkText}>Privacy Policy</Text>
+              </Text>
+            </TouchableOpacity>
+          </View>
+
           <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}
             onPress={handleRegister}

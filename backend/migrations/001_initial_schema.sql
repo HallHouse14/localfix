@@ -22,7 +22,7 @@ CREATE TYPE trade AS ENUM ('plumbing', 'electrical', 'lawn_landscaping');
 -- Users table
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    role user_role NOT NULL,
+    role userrole NOT NULL,
     phone VARCHAR(20) UNIQUE,
     email VARCHAR(255) UNIQUE,
     name VARCHAR(255) NOT NULL,
@@ -57,9 +57,9 @@ CREATE TABLE contractors (
     business_name VARCHAR(255) NOT NULL,
     trades JSONB NOT NULL DEFAULT '[]',
     service_area_memphis BOOLEAN DEFAULT TRUE,
-    availability_status availability_status DEFAULT 'offline',
-    verification_status verification_status DEFAULT 'pending',
-    badge_tier badge_tier DEFAULT 'none',
+    availability_status availabilitystatus DEFAULT 'offline',
+    verification_status verificationstatus DEFAULT 'pending',
+    badge_tier badgetier DEFAULT 'none',
     stripe_connect_id VARCHAR(255),
     rating DECIMAL(3,2) DEFAULT 0.0,
     created_at TIMESTAMPTZ DEFAULT NOW()
@@ -73,9 +73,9 @@ CREATE INDEX idx_contractors_availability ON contractors(availability_status);
 CREATE TABLE contractor_documents (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     contractor_id UUID NOT NULL REFERENCES contractors(id) ON DELETE CASCADE,
-    doc_type document_type NOT NULL,
+    doc_type documenttype NOT NULL,
     storage_url TEXT NOT NULL,
-    status verification_status DEFAULT 'pending',
+    status verificationstatus DEFAULT 'pending',
     admin_notes TEXT,
     uploaded_at TIMESTAMPTZ DEFAULT NOW(),
     reviewed_at TIMESTAMPTZ
@@ -93,7 +93,7 @@ CREATE TABLE jobs (
     trade trade NOT NULL,
     memphis_address JSONB NOT NULL,
     media_urls JSONB DEFAULT '[]',
-    status job_status DEFAULT 'draft',
+    status jobstatus DEFAULT 'draft',
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -107,7 +107,7 @@ CREATE TABLE bid_rooms (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     job_id UUID NOT NULL UNIQUE REFERENCES jobs(id) ON DELETE CASCADE,
     duration_minutes INTEGER NOT NULL CHECK (duration_minutes IN (5, 10, 15)),
-    status bid_room_status DEFAULT 'pending',
+    status bidroomstatus DEFAULT 'pending',
     started_at TIMESTAMPTZ,
     ends_at TIMESTAMPTZ,
     invited_count INTEGER DEFAULT 0 CHECK (invited_count <= 8),
@@ -126,7 +126,7 @@ CREATE TABLE bid_room_participants (
     invited_at TIMESTAMPTZ DEFAULT NOW(),
     joined_at TIMESTAMPTZ,
     last_bid_at TIMESTAMPTZ,
-    status participant_status DEFAULT 'invited',
+    status participantstatus DEFAULT 'invited',
     
     UNIQUE(room_id, contractor_id)
 );
@@ -193,7 +193,7 @@ CREATE TABLE payments (
     contractor_payout DECIMAL(10,2) NOT NULL,
     stripe_payment_intent_id VARCHAR(255) NOT NULL,
     stripe_transfer_id VARCHAR(255),
-    status payment_status DEFAULT 'pending',
+    status paymentstatus DEFAULT 'pending',
     authorized_at TIMESTAMPTZ,
     captured_at TIMESTAMPTZ,
     paid_out_at TIMESTAMPTZ,

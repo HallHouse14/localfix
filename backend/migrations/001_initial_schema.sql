@@ -246,7 +246,7 @@ INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
       "38138", "38139", "38141", "38145", "38148", "38152",
       "38016", "38017", "38018", "38028", "38053", "38088",
       "38010", "38036", "38045", "38046", "38049", "38057", "38060", "38066", "38068", "38076"]',
-    '["plumbing", "electrical", "lawn_landscaping"]'
+    '["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]'
 );
 
 -- Row Level Security (RLS)

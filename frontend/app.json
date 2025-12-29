@@ -48,7 +48,7 @@
       [
         "@stripe/stripe-react-native",
         {
-          "merchantIdentifier": "merchant.com.bidroom.app",
+          "merchantIdentifier": "merchant.com.localfix.app",
           "enableGooglePay": true
         }
       ],

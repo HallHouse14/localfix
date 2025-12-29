@@ -83,7 +83,7 @@ export default function AccountScreen() {
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
 
-        <Text style={styles.version}>BidRoom v1.0.0</Text>
+        <Text style={styles.version}>LocalFix v1.0.0</Text>
       </View>
     </View>
   );

@@ -1,4 +1,4 @@
-BIDROOM PRIVACY POLICY
+LOCALFIX PRIVACY POLICY
 
 Version 1.0 - Effective Date: January 2025
 
@@ -6,9 +6,9 @@ Last Updated: December 28, 2025
 
 1. INTRODUCTION
 
-BidRoom ("we", "us", "Platform") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.
+LocalFix ("we", "us", "Platform") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Platform.
 
-By using BidRoom, you consent to the practices described in this Privacy Policy.
+By using LocalFix, you consent to the practices described in this Privacy Policy.
 
 2. INFORMATION WE COLLECT
 
@@ -74,7 +74,7 @@ By using BidRoom, you consent to the practices described in this Privacy Policy.
 
 4.3 For Legal Compliance
 - In response to subpoenas, court orders, or legal process
-- To protect rights, property, or safety of BidRoom, users, or public
+- To protect rights, property, or safety of LocalFix, users, or public
 - To comply with applicable laws and regulations
 
 4.4 Business Transfers
@@ -124,7 +124,7 @@ However, no system is 100% secure. You are responsible for maintaining the confi
 
 8. CHILDREN'S PRIVACY
 
-BidRoom is not intended for users under 18 years of age. We do not knowingly collect information from children. If we learn we have collected information from a child under 18, we will delete it promptly.
+LocalFix is not intended for users under 18 years of age. We do not knowingly collect information from children. If we learn we have collected information from a child under 18, we will delete it promptly.
 
 9. CALIFORNIA PRIVACY RIGHTS
 
@@ -134,11 +134,11 @@ California residents have additional rights under CCPA:
 - Right to opt out of sale of personal information (we do not sell data)
 - Right to non-discrimination for exercising these rights
 
-To exercise these rights, contact privacy@bidroom.com.
+To exercise these rights, contact privacy@localfix.com.
 
 10. INTERNATIONAL USERS
 
-BidRoom operates in the United States. If you are located outside the U.S., your information will be transferred to and processed in the U.S. By using the Platform, you consent to this transfer.
+LocalFix operates in the United States. If you are located outside the U.S., your information will be transferred to and processed in the U.S. By using the Platform, you consent to this transfer.
 
 11. CHANGES TO THIS PRIVACY POLICY
 
@@ -153,10 +153,10 @@ Continued use after changes constitutes acceptance of the updated policy.
 
 For privacy questions or to exercise your rights:
 
-BidRoom Privacy Team
-Email: privacy@bidroom.com
+LocalFix Privacy Team
+Email: privacy@localfix.com
 Address: Memphis, TN
 
 ---
 
-BY USING BIDROOM, YOU ACKNOWLEDGE THAT YOU HAVE READ AND UNDERSTOOD THIS PRIVACY POLICY.
+BY USING LOCALFIX, YOU ACKNOWLEDGE THAT YOU HAVE READ AND UNDERSTOOD THIS PRIVACY POLICY.

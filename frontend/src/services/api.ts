@@ -1,4 +1,4 @@
-// API Service Layer for BidRoom
+// API Service Layer for LocalFix
 import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';

@@ -1345,7 +1345,7 @@ async def startup_event():
 
 @api_router.get("/")
 async def root():
-    return {"message": "BidRoom API v1.0"}
+    return {"message": "LocalFix API v1.0"}
 
 @api_router.get("/health")
 async def health_check():

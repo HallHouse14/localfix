@@ -273,9 +273,13 @@ ALTER TABLE platform_config ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Users can view own data" ON users
     FOR SELECT USING (auth.uid() = auth_user_id);
 
--- Deny-by-default policies for all tables (prevents accidental Supabase client exposure)
+-- Users: deny INSERT/UPDATE/DELETE (no SELECT deny - covered by above policy)
+CREATE POLICY "Deny insert users" ON users FOR INSERT WITH CHECK (false);
+CREATE POLICY "Deny update users" ON users FOR UPDATE USING (false) WITH CHECK (false);
+CREATE POLICY "Deny delete users" ON users FOR DELETE USING (false);
+
+-- Deny-by-default policies for all other tables (prevents accidental Supabase client exposure)
 -- Backend (postgres role) bypasses these; only affects Supabase JS client calls
-CREATE POLICY "Deny all users" ON users FOR ALL USING (false) WITH CHECK (false);
 CREATE POLICY "Deny all contractors" ON contractors FOR ALL USING (false) WITH CHECK (false);
 CREATE POLICY "Deny all contractor_documents" ON contractor_documents FOR ALL USING (false) WITH CHECK (false);
 CREATE POLICY "Deny all jobs" ON jobs FOR ALL USING (false) WITH CHECK (false);

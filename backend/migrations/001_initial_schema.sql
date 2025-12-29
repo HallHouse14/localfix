@@ -17,7 +17,7 @@ CREATE TYPE bidroomstatus AS ENUM ('pending', 'active', 'closed');
 CREATE TYPE participantstatus AS ENUM ('invited', 'joined', 'left');
 CREATE TYPE documenttype AS ENUM ('id', 'license', 'insurance');
 CREATE TYPE paymentstatus AS ENUM ('pending', 'authorized', 'captured', 'paid_out', 'failed');
-CREATE TYPE trade AS ENUM ('plumbing', 'electrical', 'lawn_landscaping');
+CREATE TYPE trade AS ENUM ('plumbing', 'electrical', 'lawn_landscaping', 'painting', 'general_handyman');
 
 -- Users table
 CREATE TABLE users (

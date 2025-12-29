@@ -205,7 +205,7 @@ export default function PostJobScreen() {
         </View>
 
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Location (Memphis only)</Text>
+          <Text style={styles.sectionTitle}>Location (Greater Memphis)</Text>
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Street Address *</Text>
             <TextInput
@@ -247,7 +247,7 @@ export default function PostJobScreen() {
               keyboardType="number-pad"
               maxLength={5}
             />
-            <Text style={styles.hint}>Memphis area ZIP codes only</Text>
+            <Text style={styles.hint}>Shelby & Fayette County ZIP codes</Text>
           </View>
         </View>
 

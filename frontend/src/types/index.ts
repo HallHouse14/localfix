@@ -1,4 +1,4 @@
-// Type definitions for BidRoom
+// Type definitions for LocalFix
 
 export type UserRole = 'homeowner' | 'contractor' | 'admin';
 

@@ -72,7 +72,7 @@ JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRATION_HOURS = int(os.getenv("JWT_EXPIRATION_HOURS", "24"))
 
 # Create FastAPI app
-app = FastAPI(title="BidRoom API")
+app = FastAPI(title="LocalFix API")
 api_router = APIRouter(prefix="/api")
 
 # Create Socket.IO server

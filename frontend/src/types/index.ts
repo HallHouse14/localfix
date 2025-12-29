@@ -10,7 +10,7 @@ export type VerificationStatus = 'pending' | 'approved' | 'rejected';
 
 export type AvailabilityStatus = 'available_now' | 'available_2hrs' | 'scheduled' | 'offline';
 
-export type Trade = 'plumbing' | 'electrical' | 'lawn_landscaping';
+export type Trade = 'plumbing' | 'electrical' | 'lawn_landscaping' | 'painting' | 'general_handyman';
 
 export interface User {
   id: string;

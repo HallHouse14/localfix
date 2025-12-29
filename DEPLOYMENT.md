@@ -390,7 +390,19 @@ curl -X POST https://your-backend-url.onrender.com/api/auth/register \
   -d '{
     "name": "Test User",
     "email": "test@example.com",
+    "phone": "+19015550123",
     "role": "homeowner",
+    "password": "testpass123"
+  }'
+```
+
+### Login Test
+
+```bash
+curl -X POST https://your-backend-url.onrender.com/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "identifier": "test@example.com",
     "password": "testpass123"
   }'
 ```

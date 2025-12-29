@@ -1,0 +1,218 @@
+<analysis>
+
+
+📌 Project Handoff Summary — LocalFix (formerly BidRoom)
+
+🧭 Purpose of This Conversation
+
+This discussion exists to complete final verification of the app rename from “BidRoom” to “LocalFix” and then hand off cleanly into deployment.
+No new features, refactors, or architecture changes should be introduced in this thread.
+
+⸻
+
+🏗️ Original Problem Statement
+
+The user is building an iOS-first mobile app called “LocalFix” (originally “BidRoom”) for the Memphis, TN area.
+
+LocalFix is a local services marketplace where homeowners post small jobs and contractors compete in live, timed bidding rooms.
+
+⸻
+
+📦 Product Requirements (Locked)
+
+Core Product
+	•	User Roles: Homeowner, Contractor, Admin (web dashboard later)
+	•	Primary Feature:
+Live, timed bid rooms (5 / 10 / 15 minutes)
+	•	Server-authoritative countdown
+	•	Real-time bid updates (Socket.IO)
+	•	Limited participants (2–8 contractors)
+
+Business Model
+	•	Pay-per-win
+	•	Contractors pay a 10% platform fee, capped at 00
+	•	Fee is charged only when hired
+
+Payments
+	•	Stripe integration required
+	•	Flow:
+	1.	Authorize payment when contractor is hired
+	2.	Capture payment on job completion
+	3.	Payout to contractor via Stripe Connect
+	•	Stripe integration must be “ready for keys” (keys not provided yet)
+
+⸻
+
+🧑‍💻 Tech Stack (Non-Negotiable)
+	•	Frontend: Expo + React Native (expo-router)
+	•	Backend: FastAPI (Python)
+	•	Database: PostgreSQL
+	•	Supabase planned for:
+	•	Auth
+	•	Database
+	•	Storage
+	•	Real-time: Socket.IO
+	•	Rejected explicitly: MongoDB, Emergent-hosted deployment
+
+⸻
+
+📍 Geographic & Business Constraints
+	•	Launch city: Memphis, TN only
+	•	Launch trades limited to:
+	•	Plumbing
+	•	Electrical
+	•	Lawn / Landscaping
+
+⸻
+
+🛡️ Legal & Compliance Requirements
+	•	Mandatory acceptance of:
+	•	Terms of Service
+	•	Privacy Policy
+	•	Contractor responsibility acknowledgment
+	•	Marketplace disclaimer:
+	•	Platform does not provide contracting services
+	•	Contractors are independent third parties
+	•	Legal acceptance is:
+	•	Enforced in UI
+	•	Logged in backend
+
+⸻
+
+🚚 Deployment Requirements
+	•	Database: Supabase (PostgreSQL)
+	•	Backend hosting: Render or Railway
+	•	Emergent deployment: ❌ Explicitly rejected
+	•	Deployment guide: /app/DEPLOYMENT.md is the source of truth
+
+⸻
+
+🎨 Branding Requirement (Critical)
+
+The app has been renamed from “BidRoom” to “LocalFix”.
+
+Must Be Updated
+	•	All user-facing text
+	•	App configuration (app.json)
+	•	Environment variables
+	•	Legal documents
+	•	README / DEPLOYMENT docs
+	•	API root message / API docs title
+
+Must NOT Be Changed (Intentional & Locked)
+
+These are technical identifiers and must remain unchanged for stability:
+	•	Database table names
+	•	SQL enums
+	•	API routes (e.g. /api/bid-rooms)
+	•	TypeScript interfaces (BidRoom)
+	•	Function names (createBidRoom, joinBidRoom)
+	•	WebSocket event names
+
+⸻
+
+🧩 What Currently Exists
+
+Backend
+	•	FastAPI server with:
+	•	Auth (register/login)
+	•	Job management
+	•	Live bid rooms via Socket.IO
+	•	SQLAlchemy ORM models
+	•	Fails fast if DATABASE_URL is missing (intentional)
+
+Database
+	•	Full PostgreSQL schema defined in:
+	•	/app/backend/database.py
+	•	/app/backend/migrations/001_initial_schema.sql
+	•	Migration is ready to run in Supabase
+
+Frontend
+	•	Expo / React Native app using expo-router
+	•	Auth, home, and job-posting screens scaffolded
+	•	Centralized API service
+	•	Zustand-based state management
+	•	Platform-safe token storage fixed
+(resolved window is not defined bug)
+
+Legal Framework
+	•	Placeholder legal documents created
+	•	Backend endpoints to log acceptance
+	•	Registration UI enforces acceptance
+
+Deployment Prep
+	•	.env.example files (frontend + backend)
+	•	eas.json configured
+	•	DEPLOYMENT.md written
+
+Health
+	•	expo-doctor: 17 / 17 checks passing
+
+⸻
+
+🧪 Current Status
+	•	Rename: Mostly complete
+	•	Remaining work: Final verification sweep
+	•	Deployment: Not started yet (by design)
+
+⸻
+
+🔥 P0 Issue — Final Verification of Rename
+
+Goal
+
+Ensure no user-facing “BidRoom” references remain anywhere in the project.
+
+What Has Been Done
+	•	Multi-step search-and-replace across:
+	•	Frontend UI
+	•	Backend API messages
+	•	Legal docs
+	•	README / DEPLOYMENT.md
+	•	Technical identifiers intentionally left unchanged
+
+What Still Needs to Happen (ONLY THIS)
+
+✅ Next Action — Do This Only
+
+1. Run:
+   grep -R BidRoom /app/frontend/app /app/frontend/src /app/backend 2>/dev/null
+
+2. Review results:
+   - Fix ONLY user-facing text (comments, titles, docs)
+   - Do NOT rename technical identifiers
+
+3. Run:
+   cd /app/frontend && npx expo-doctor@latest
+
+4. Confirm output:
+   17/17 checks passed
+
+👉 Stop after this and report results. Do NOT proceed to deployment yet.
+
+⸻
+
+🚀 What Comes Next (After Rename Verification)
+
+Immediate Next Phase (P0)
+	•	Create Supabase project
+	•	Run SQL migration
+	•	Configure storage bucket (job-media)
+	•	Deploy backend to Render or Railway
+	•	Verify /api/health
+
+Later Phases
+	•	E2E testing on staging
+	•	Stripe webhook configuration
+	•	Admin dashboard for contractor verification
+
+⸻
+
+🧠 Critical Instructions for Any Agent
+	•	Follow user commands exactly
+	•	Do not introduce new features or refactors
+	•	Do not use Emergent deployment
+	•	Respect the distinction between branding text and technical identifiers
+	•	After rename verification, deployment is the next major milestone
+
+</analysis>

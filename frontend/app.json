@@ -30,7 +30,7 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.bidroom.app",
+      "package": "com.localfix.app",
       "permissions": [
         "CAMERA",
         "READ_EXTERNAL_STORAGE",

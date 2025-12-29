@@ -1,4 +1,4 @@
--- BidRoom Initial Database Schema
+-- LocalFix Initial Database Schema
 -- Run this in your Supabase SQL Editor
 -- Postgres 15+ compatible
 

@@ -6,15 +6,17 @@
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- Create ENUM types
-CREATE TYPE user_role AS ENUM ('homeowner', 'contractor', 'admin');
-CREATE TYPE availability_status AS ENUM ('available_now', 'available_2hrs', 'scheduled', 'offline');
-CREATE TYPE verification_status AS ENUM ('pending', 'approved', 'rejected');
-CREATE TYPE badge_tier AS ENUM ('none', 'verified', 'verified_plus');
-CREATE TYPE job_status AS ENUM ('draft', 'posted', 'in_bidding', 'hired', 'in_progress', 'completed', 'cancelled');
-CREATE TYPE bid_room_status AS ENUM ('pending', 'active', 'closed');
-CREATE TYPE participant_status AS ENUM ('invited', 'joined', 'left');
-CREATE TYPE document_type AS ENUM ('id', 'license', 'insurance');
-CREATE TYPE payment_status AS ENUM ('pending', 'authorized', 'captured', 'paid_out', 'failed');
+-- IMPORTANT: SQLAlchemy creates enum types using lowercase Python class names (no underscores)
+-- These must match exactly: UserRole -> userrole, BidRoomStatus -> bidroomstatus, etc.
+CREATE TYPE userrole AS ENUM ('homeowner', 'contractor', 'admin');
+CREATE TYPE availabilitystatus AS ENUM ('available_now', 'available_2hrs', 'scheduled', 'offline');
+CREATE TYPE verificationstatus AS ENUM ('pending', 'approved', 'rejected');
+CREATE TYPE badgetier AS ENUM ('none', 'verified', 'verified_plus');
+CREATE TYPE jobstatus AS ENUM ('draft', 'posted', 'in_bidding', 'hired', 'in_progress', 'completed', 'cancelled');
+CREATE TYPE bidroomstatus AS ENUM ('pending', 'active', 'closed');
+CREATE TYPE participantstatus AS ENUM ('invited', 'joined', 'left');
+CREATE TYPE documenttype AS ENUM ('id', 'license', 'insurance');
+CREATE TYPE paymentstatus AS ENUM ('pending', 'authorized', 'captured', 'paid_out', 'failed');
 CREATE TYPE trade AS ENUM ('plumbing', 'electrical', 'lawn_landscaping');
 
 -- Users table

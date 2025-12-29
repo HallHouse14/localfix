@@ -22,6 +22,8 @@ const TRADES: { value: Trade; label: string; icon: string }[] = [
   { value: 'plumbing', label: 'Plumbing', icon: '💧' },
   { value: 'electrical', label: 'Electrical', icon: '⚡' },
   { value: 'lawn_landscaping', label: 'Lawn & Landscaping', icon: '🌿' },
+  { value: 'painting', label: 'Painting', icon: '🎨' },
+  { value: 'general_handyman', label: 'General Handyman', icon: '🔧' },
 ];
 
 // Greater Memphis area ZIP codes (Shelby + Fayette Counties)

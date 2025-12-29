@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.bidroom.app",
+      "bundleIdentifier": "com.localfix.app",
       "buildNumber": "1",
       "infoPlist": {
         "NSCameraUsageDescription": "BidRoom needs camera access to upload job photos.",

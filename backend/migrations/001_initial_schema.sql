@@ -234,7 +234,7 @@ CREATE TABLE platform_config (
     available_trades JSONB NOT NULL DEFAULT '[]'
 );
 
--- Seed Memphis ZIP codes and trades
+-- Seed Greater Memphis area ZIP codes (Shelby + Fayette Counties) and trades
 INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
     'default',
     '["38101", "38103", "38104", "38105", "38106", "38107", "38108", "38109",
@@ -242,7 +242,8 @@ INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
       "38118", "38119", "38120", "38122", "38124", "38125", "38126", "38127",
       "38128", "38131", "38132", "38133", "38134", "38135", "38136", "38137",
       "38138", "38139", "38141", "38145", "38148", "38152",
-      "38016", "38018", "38028", "38053", "38088"]',
+      "38016", "38017", "38018", "38028", "38053", "38088",
+      "38010", "38036", "38045", "38046", "38049", "38057", "38060", "38066", "38068", "38076"]',
     '["plumbing", "electrical", "lawn_landscaping"]'
 );
 

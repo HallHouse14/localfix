@@ -171,7 +171,7 @@ def get_current_user(token: str = None) -> dict:
     return decode_token(token)
 
 def validate_memphis_zip(zip_code: str, db: Session) -> bool:
-    """Validate if zip code is in Memphis area"""
+    """Validate if zip code is in Greater Memphis area (Shelby + Fayette Counties)"""
     config = db.query(PlatformConfig).filter_by(id="default").first()
     if not config:
         return False
@@ -410,7 +410,7 @@ async def create_job(
     if not validate_memphis_zip(zip_code, db):
         raise HTTPException(
             status_code=400,
-            detail="Jobs can only be posted in Memphis, TN area"
+            detail="Jobs can only be posted in the Greater Memphis area (Shelby & Fayette Counties)"
         )
     
     # Validate trade

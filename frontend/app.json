@@ -1,11 +1,12 @@
 {
   "expo": {
-    "name": "BidRoom",
-    "slug": "bidroom",
+    "name": "LocalFix",
+    "slug": "localfix",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "localfix",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",

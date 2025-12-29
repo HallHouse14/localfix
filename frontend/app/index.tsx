@@ -50,7 +50,7 @@ export default function IndexScreen() {
       </View>
 
       <View style={styles.footer}>
-        <Text style={styles.footerText}>Serving Memphis, TN</Text>
+        <Text style={styles.footerText}>Serving Greater Memphis</Text>
         <Text style={styles.footerText}>Plumbing • Electrical • Lawn Care</Text>
       </View>
     </View>

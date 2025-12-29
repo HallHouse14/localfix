@@ -140,7 +140,7 @@ export default function ProfileScreen() {
           <Text style={styles.sectionTitle}>Service Area</Text>
           <View style={styles.infoCard}>
             <Ionicons name="location" size={20} color="#007AFF" />
-            <Text style={styles.infoText}>Memphis, TN Metro</Text>
+            <Text style={styles.infoText}>Greater Memphis Area</Text>
           </View>
         </View>
 

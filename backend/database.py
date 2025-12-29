@@ -89,6 +89,8 @@ class Trade(str, enum.Enum):
     PLUMBING = "plumbing"
     ELECTRICAL = "electrical"
     LAWN_LANDSCAPING = "lawn_landscaping"
+    PAINTING = "painting"
+    GENERAL_HANDYMAN = "general_handyman"
 
 # Models
 class User(Base):

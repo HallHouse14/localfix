@@ -91,7 +91,9 @@ This guide walks you through deploying LocalFix to production using Supabase (da
    - **service_role key:** `eyJhbGc...` (different long token - **keep secret!**)
 3. Go to **Project Settings** > **Database**
 4. Scroll to **Connection string** > **URI**
-5. Copy the connection string: `postgresql://postgres:[YOUR-PASSWORD]@db.[project-ref].supabase.co:5432/postgres`
+5. **IMPORTANT:** Use the **Direct connection** URI, NOT the pooler (PgBouncer)
+   - Copy: `postgresql://postgres:[YOUR-PASSWORD]@db.[project-ref].supabase.co:5432/postgres`
+   - Do NOT use: `postgresql://postgres.[project-ref]:[YOUR-PASSWORD]@...pooler.supabase.com:6543/postgres`
 6. Replace `[YOUR-PASSWORD]` with the database password you set in Step 1
 
 **Save all these credentials - you'll need them next!**

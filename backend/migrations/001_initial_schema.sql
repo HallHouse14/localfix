@@ -250,35 +250,44 @@ INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
 );
 
 -- Row Level Security (RLS)
--- NOTE: This backend uses direct DATABASE_URL connection (server-side access),
--- so RLS policies are NOT applied to backend queries (postgres role bypasses RLS).
--- RLS is enabled here for future Supabase client usage or admin dashboard.
--- If you use Supabase JS client directly from frontend, add complete policies.
+-- NOTE: Backend uses direct DATABASE_URL (postgres role bypasses RLS by default).
+-- RLS is enabled with deny-by-default policies to prevent accidental Supabase client exposure.
+-- If you add Supabase JS client access later, create specific policies per table.
 
+-- Enable RLS on ALL tables
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contractors ENABLE ROW LEVEL SECURITY;
+ALTER TABLE contractor_documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bid_rooms ENABLE ROW LEVEL SECURITY;
+ALTER TABLE bid_room_participants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE bids ENABLE ROW LEVEL SECURITY;
+ALTER TABLE bid_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contracts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE legal_agreements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE platform_config ENABLE ROW LEVEL SECURITY;
 
--- Bypass RLS for service role (backend server)
--- The postgres user (used by DATABASE_URL) already bypasses RLS by default
-
--- Basic policies for potential future Supabase client usage:
--- Users can read their own data
+-- Users: allow users to read their own row (useful for Supabase Auth integration)
 CREATE POLICY "Users can view own data" ON users
     FOR SELECT USING (auth.uid() = auth_user_id);
 
--- Allow all operations for service role (backend)
-CREATE POLICY "Service role full access users" ON users FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access contractors" ON contractors FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access jobs" ON jobs FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access bid_rooms" ON bid_rooms FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access bids" ON bids FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access contracts" ON contracts FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Service role full access messages" ON messages FOR ALL USING (true) WITH CHECK (true);
+-- Deny-by-default policies for all tables (prevents accidental Supabase client exposure)
+-- Backend (postgres role) bypasses these; only affects Supabase JS client calls
+CREATE POLICY "Deny all users" ON users FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all contractors" ON contractors FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all contractor_documents" ON contractor_documents FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all jobs" ON jobs FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all bid_rooms" ON bid_rooms FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all bid_room_participants" ON bid_room_participants FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all bids" ON bids FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all bid_events" ON bid_events FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all contracts" ON contracts FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all payments" ON payments FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all messages" ON messages FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all legal_agreements" ON legal_agreements FOR ALL USING (false) WITH CHECK (false);
+CREATE POLICY "Deny all platform_config" ON platform_config FOR ALL USING (false) WITH CHECK (false);
 
 -- Success message
 DO $$

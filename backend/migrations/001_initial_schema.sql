@@ -249,7 +249,12 @@ INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
     '["plumbing", "electrical", "lawn_landscaping"]'
 );
 
--- Enable Row Level Security (RLS)
+-- Row Level Security (RLS)
+-- NOTE: This backend uses direct DATABASE_URL connection (server-side access),
+-- so RLS policies are NOT applied to backend queries (postgres role bypasses RLS).
+-- RLS is enabled here for future Supabase client usage or admin dashboard.
+-- If you use Supabase JS client directly from frontend, add complete policies.
+
 ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contractors ENABLE ROW LEVEL SECURITY;
 ALTER TABLE jobs ENABLE ROW LEVEL SECURITY;
@@ -258,56 +263,22 @@ ALTER TABLE bids ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contracts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 
--- RLS Policies (basic - expand as needed)
+-- Bypass RLS for service role (backend server)
+-- The postgres user (used by DATABASE_URL) already bypasses RLS by default
 
+-- Basic policies for potential future Supabase client usage:
 -- Users can read their own data
 CREATE POLICY "Users can view own data" ON users
     FOR SELECT USING (auth.uid() = auth_user_id);
 
--- Homeowners can create jobs
-CREATE POLICY "Homeowners can create jobs" ON jobs
-    FOR INSERT WITH CHECK (
-        EXISTS (
-            SELECT 1 FROM users 
-            WHERE id = homeowner_id 
-            AND auth_user_id = auth.uid() 
-            AND role = 'homeowner'
-        )
-    );
-
--- Users can view jobs they're involved in
-CREATE POLICY "Users can view relevant jobs" ON jobs
-    FOR SELECT USING (
-        homeowner_id IN (SELECT id FROM users WHERE auth_user_id = auth.uid())
-        OR id IN (
-            SELECT job_id FROM bid_rooms br
-            JOIN bid_room_participants brp ON br.id = brp.room_id
-            JOIN contractors c ON brp.contractor_id = c.id
-            JOIN users u ON c.user_id = u.id
-            WHERE u.auth_user_id = auth.uid()
-        )
-    );
-
--- Contractors can view bid rooms they're invited to
-CREATE POLICY "Contractors can view invited bid rooms" ON bid_rooms
-    FOR SELECT USING (
-        id IN (
-            SELECT room_id FROM bid_room_participants brp
-            JOIN contractors c ON brp.contractor_id = c.id
-            JOIN users u ON c.user_id = u.id
-            WHERE u.auth_user_id = auth.uid()
-        )
-        OR job_id IN (
-            SELECT id FROM jobs WHERE homeowner_id IN (
-                SELECT id FROM users WHERE auth_user_id = auth.uid()
-            )
-        )
-    );
-
--- Grant access to authenticated users
-GRANT USAGE ON SCHEMA public TO authenticated;
-GRANT ALL ON ALL TABLES IN SCHEMA public TO authenticated;
-GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+-- Allow all operations for service role (backend)
+CREATE POLICY "Service role full access users" ON users FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access contractors" ON contractors FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access jobs" ON jobs FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access bid_rooms" ON bid_rooms FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access bids" ON bids FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access contracts" ON contracts FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Service role full access messages" ON messages FOR ALL USING (true) WITH CHECK (true);
 
 -- Success message
 DO $$

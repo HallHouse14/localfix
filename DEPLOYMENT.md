@@ -62,10 +62,10 @@ This guide walks you through deploying LocalFix to production using Supabase (da
 1. Go to **Storage** in left sidebar
 2. Click **"Create a new bucket"**
 3. Name: `job-media`
-4. Public bucket: **Yes** (or configure RLS policies for privacy)
+4. Public bucket: **ON** (policy controls actual access)
 5. Click **"Create bucket"**
 6. Click on `job-media` bucket > **Policies**
-7. Add policy:
+7. Add policies (run in SQL Editor):
    ```sql
    -- Allow authenticated users to upload
    CREATE POLICY "Authenticated users can upload"
@@ -78,7 +78,7 @@ This guide walks you through deploying LocalFix to production using Supabase (da
    CREATE POLICY "Public read access"
    ON storage.objects
    FOR SELECT
-   TO public
+   TO anon
    USING (bucket_id = 'job-media');
    ```
 

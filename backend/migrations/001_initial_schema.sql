@@ -309,7 +309,7 @@ GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 -- Success message
 DO $$
 BEGIN
-    RAISE NOTICE 'BidRoom database schema created successfully!';
+    RAISE NOTICE 'LocalFix database schema created successfully!';
     RAISE NOTICE 'Next steps:';
     RAISE NOTICE '1. Enable Supabase Auth';
     RAISE NOTICE '2. Create Storage bucket: job-media';

@@ -28,7 +28,7 @@ export default function IndexScreen() {
     <View style={styles.container}>
       <View style={styles.hero}>
         <Text style={styles.logo}>🏗️</Text>
-        <Text style={styles.title}>BidRoom</Text>
+        <Text style={styles.title}>LocalFix</Text>
         <Text style={styles.subtitle}>Memphis Local Services Marketplace</Text>
         <Text style={styles.tagline}>Live bidding for home services</Text>
       </View>

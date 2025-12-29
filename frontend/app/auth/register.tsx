@@ -74,7 +74,7 @@ export default function RegisterScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.title}>Create Account</Text>
-          <Text style={styles.subtitle}>Join BidRoom Memphis</Text>
+          <Text style={styles.subtitle}>Join LocalFix Memphis</Text>
         </View>
 
         <View style={styles.roleSelector}>

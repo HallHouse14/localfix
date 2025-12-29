@@ -1,5 +1,5 @@
 """
-Database configuration and models for BidRoom
+Database configuration and models for LocalFix
 Uses Supabase (Postgres) instead of MongoDB
 """
 from sqlalchemy import create_engine, Column, String, Integer, Float, DateTime, Boolean, JSON, Text, ForeignKey, Enum as SQLEnum, CheckConstraint

@@ -1,5 +1,5 @@
 """
-BidRoom Backend - FastAPI + Socket.IO
+LocalFix Backend - FastAPI + Socket.IO
 Complete backend for iOS-first local services marketplace
 """
 from fastapi import FastAPI, APIRouter, Depends, HTTPException, UploadFile, File, Form

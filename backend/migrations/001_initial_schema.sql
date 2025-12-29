@@ -247,7 +247,10 @@ INSERT INTO platform_config (id, memphis_zip_codes, available_trades) VALUES (
       "38016", "38017", "38018", "38028", "38053", "38088",
       "38010", "38036", "38045", "38046", "38049", "38057", "38060", "38066", "38068", "38076"]',
     '["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]'
-);
+)
+ON CONFLICT (id) DO UPDATE
+SET memphis_zip_codes = EXCLUDED.memphis_zip_codes,
+    available_trades = EXCLUDED.available_trades;
 
 -- Row Level Security (RLS)
 -- NOTE: Backend uses direct DATABASE_URL (postgres role bypasses RLS by default).

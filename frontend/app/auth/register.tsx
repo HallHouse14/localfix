@@ -168,7 +168,7 @@ export default function RegisterScreen() {
             {/* Marketplace Disclaimer */}
             <View style={styles.disclaimerBox}>
               <Text style={styles.disclaimerText}>
-                ⚠️ BidRoom is a marketplace platform only and does not provide contracting services. Contractors are independent third parties.
+                ⚠️ LocalFix is a marketplace platform only and does not provide contracting services. Contractors are independent third parties.
               </Text>
             </View>
 

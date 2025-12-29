@@ -24,11 +24,17 @@ const TRADES: { value: Trade; label: string; icon: string }[] = [
   { value: 'lawn_landscaping', label: 'Lawn & Landscaping', icon: '🌿' },
 ];
 
-const MEMPHIS_ZIPS = [
+// Greater Memphis area ZIP codes (Shelby + Fayette Counties)
+const GREATER_MEMPHIS_ZIPS = [
+  // Shelby County
   '38101', '38103', '38104', '38105', '38106', '38107', '38108', '38109',
   '38110', '38111', '38112', '38113', '38114', '38115', '38116', '38117',
   '38118', '38119', '38120', '38122', '38124', '38125', '38126', '38127',
-  '38128', '38131', '38132', '38133', '38134', '38135',
+  '38128', '38131', '38132', '38133', '38134', '38135', '38136', '38137',
+  '38138', '38139', '38141', '38145', '38148', '38152',
+  '38016', '38017', '38018', '38028', '38053', '38088',
+  // Fayette County
+  '38010', '38036', '38045', '38046', '38049', '38057', '38060', '38066', '38068', '38076',
 ];
 
 export default function PostJobScreen() {
@@ -63,7 +69,7 @@ export default function PostJobScreen() {
   };
 
   const validateZip = () => {
-    return MEMPHIS_ZIPS.includes(zip);
+    return GREATER_MEMPHIS_ZIPS.includes(zip);
   };
 
   const handleSubmit = async () => {
@@ -75,7 +81,7 @@ export default function PostJobScreen() {
     if (!validateZip()) {
       Alert.alert(
         'Invalid Location',
-        'Jobs can only be posted in Memphis, TN area. Please check your ZIP code.'
+        'Jobs can only be posted in the Greater Memphis area (Shelby & Fayette Counties). Please check your ZIP code.'
       );
       return;
     }

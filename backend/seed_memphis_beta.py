@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-BidRoom Memphis Beta Seed Script
+LocalFix Memphis Beta Seed Script
 Creates test users for Memphis beta testing
 """
 import os
@@ -21,7 +21,7 @@ def seed_beta_users():
     db = SessionLocal()
     
     try:
-        print("🌱 Seeding BidRoom Memphis Beta Data...\n")
+        print("🌱 Seeding LocalFix Memphis Beta Data...\n")
         
         # Check if platform config exists
         config = db.query(PlatformConfig).filter_by(id="default").first()
@@ -232,7 +232,7 @@ def seed_beta_users():
         # Create admin user
         print("\n👑 Creating admin account...")
         
-        admin_email = "admin@bidroom.com"
+        admin_email = "admin@localfix.com"
         existing_admin = db.query(User).filter_by(email=admin_email).first()
         
         if existing_admin:
@@ -240,7 +240,7 @@ def seed_beta_users():
         else:
             admin = User(
                 id=str(uuid.uuid4()),
-                name="BidRoom Admin",
+                name="LocalFix Admin",
                 email=admin_email,
                 phone="(901) 555-0000",
                 role=UserRole.ADMIN,
@@ -252,7 +252,7 @@ def seed_beta_users():
                 privacy_version="1.0",
             )
             db.add(admin)
-            print(f"   ✅ Created: BidRoom Admin")
+            print(f"   ✅ Created: LocalFix Admin")
         
         db.commit()
         
@@ -265,7 +265,7 @@ def seed_beta_users():
         print(f"   • {len(sample_jobs)} sample jobs")
         print(f"   • 1 admin account")
         print(f"\n🔑 Test Credentials:")
-        print(f"   Admin: admin@bidroom.com")
+        print(f"   Admin: admin@localfix.com")
         print(f"   Homeowner: sarah@memphislocal.com")
         print(f"   Contractor: mike@mikesplumbing.com")
         print(f"\n💡 Tip: Use 'password123' for all test accounts in your auth system")

@@ -1,10 +1,10 @@
-# BidRoom - Memphis Local Services Marketplace
+# LocalFix - Memphis Local Services Marketplace
 
 **iOS-first mobile app for live bidding on home services in Memphis, TN**
 
 ## Overview
 
-BidRoom is a local services marketplace where homeowners post jobs and contractors compete in live timed bidding rooms. Think "eBay for home services" - contractors submit real-time bids while a countdown timer runs, and the homeowner watches bids come in and hires the best fit.
+LocalFix is a local services marketplace where homeowners post jobs and contractors compete in live timed bidding rooms. Think "eBay for home services" - contractors submit real-time bids while a countdown timer runs, and the homeowner watches bids come in and hires the best fit.
 
 ### Key Features
 
@@ -55,7 +55,7 @@ BidRoom is a local services marketplace where homeowners post jobs and contracto
 sudo service postgresql start
 
 # Create database
-sudo -u postgres psql -c "CREATE DATABASE bidroom;"
+sudo -u postgres psql -c "CREATE DATABASE localfix;"
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
 
 # Initialize tables
@@ -73,7 +73,7 @@ pip install -r requirements.txt
 
 # Configure environment variables
 # Edit .env file with your credentials:
-#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/bidroom
+#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/localfix
 #   SUPABASE_URL=your_supabase_url
 #   SUPABASE_ANON_KEY=your_supabase_anon_key
 #   STRIPE_SECRET_KEY=sk_test_... (add when ready)
@@ -197,4 +197,4 @@ curl -X POST http://localhost:8001/api/auth/login \
 
 ## License
 
-Copyright © 2025 BidRoom. All rights reserved.
+Copyright © 2025 LocalFix. All rights reserved.

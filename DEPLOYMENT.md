@@ -1,8 +1,8 @@
-# BidRoom Deployment Guide
+# LocalFix Deployment Guide
 
 **External Deployment on Supabase + Render/Railway**
 
-This guide walks you through deploying BidRoom to production using Supabase (database + auth + storage) and Render or Railway (backend API).
+This guide walks you through deploying LocalFix to production using Supabase (database + auth + storage) and Render or Railway (backend API).
 
 ---
 
@@ -23,7 +23,7 @@ This guide walks you through deploying BidRoom to production using Supabase (dat
 
 1. Go to https://app.supabase.com
 2. Click **"New Project"**
-3. Name: `bidroom-production`
+3. Name: `localfix-production`
 4. Database Password: Generate a strong password and **save it securely**
 5. Region: Choose closest to Memphis, TN (US East or Central)
 6. Click **"Create new project"** (takes ~2 minutes)
@@ -35,7 +35,7 @@ This guide walks you through deploying BidRoom to production using Supabase (dat
 3. Copy the entire contents of `/app/backend/migrations/001_initial_schema.sql`
 4. Paste into the SQL editor
 5. Click **"Run"** (or press Cmd/Ctrl + Enter)
-6. You should see: "BidRoom database schema created successfully!"
+6. You should see: "LocalFix database schema created successfully!"
 
 **Verify:**
 - Go to **Table Editor** in left sidebar
@@ -113,9 +113,9 @@ This guide walks you through deploying BidRoom to production using Supabase (dat
 1. Go to https://dashboard.render.com
 2. Click **"New +"** > **"Web Service"**
 3. Connect your Git repository
-4. Select the BidRoom repository
+4. Select the LocalFix repository
 5. Configure:
-   - **Name:** `bidroom-api`
+   - **Name:** `localfix-api`
    - **Region:** Oregon (closest to West) or Ohio (East)
    - **Branch:** `main`
    - **Root Directory:** Leave blank
@@ -155,8 +155,8 @@ WEBSOCKET_ALLOWED_ORIGINS=https://your-app-domain.com
 
 1. Click **"Create Web Service"**
 2. Render will build and deploy (takes ~3-5 minutes)
-3. Once deployed, you'll get a URL: `https://bidroom-api.onrender.com`
-4. Test health check: `https://bidroom-api.onrender.com/api/health`
+3. Once deployed, you'll get a URL: `https://localfix-api.onrender.com`
+4. Test health check: `https://localfix-api.onrender.com/api/health`
 5. Should return: `{"status": "healthy"}`
 
 ---
@@ -167,7 +167,7 @@ WEBSOCKET_ALLOWED_ORIGINS=https://your-app-domain.com
 
 1. Go to https://railway.app
 2. Click **"New Project"** > **"Deploy from GitHub repo"**
-3. Select your BidRoom repository
+3. Select your LocalFix repository
 
 #### Step 2: Configure Service
 
@@ -187,8 +187,8 @@ WEBSOCKET_ALLOWED_ORIGINS=https://your-app-domain.com
 1. Click **"Deploy"**
 2. Railway will build and deploy
 3. Go to **Settings** > **Networking** > **Generate Domain**
-4. You'll get a URL: `https://bidroom-api.up.railway.app`
-5. Test: `https://bidroom-api.up.railway.app/api/health`
+4. You'll get a URL: `https://localfix-api.up.railway.app`
+5. Test: `https://localfix-api.up.railway.app/api/health`
 
 ---
 
@@ -234,7 +234,7 @@ WEBSOCKET_ALLOWED_ORIGINS=https://your-app-domain.com
    ```
 4. You'll see:
    ```
-   🌱 Seeding BidRoom Memphis Beta Data...
+   🌱 Seeding LocalFix Memphis Beta Data...
    ✅ Platform config loaded
    👥 Creating homeowner accounts...
    🔨 Creating contractor accounts...
@@ -243,7 +243,7 @@ WEBSOCKET_ALLOWED_ORIGINS=https://your-app-domain.com
    ✨ Beta seed complete!
    ```
 5. Test credentials created:
-   - Admin: `admin@bidroom.com`
+   - Admin: `admin@localfix.com`
    - Homeowner: `sarah@memphislocal.com`
    - Contractor: `mike@mikesplumbing.com`
    - Password: `password123` (set in your auth system)
@@ -267,17 +267,17 @@ eas login
    ```json
    {
      "expo": {
-       "name": "BidRoom",
-       "slug": "bidroom",
+       "name": "LocalFix",
+       "slug": "localfix",
        "version": "1.0.0",
        "ios": {
-         "bundleIdentifier": "com.bidroom.app",
+         "bundleIdentifier": "com.localfix.app",
          "buildNumber": "1",
          "supportsTablet": false,
          "infoPlist": {
-           "NSCameraUsageDescription": "BidRoom needs camera access to upload job photos.",
-           "NSPhotoLibraryUsageDescription": "BidRoom needs photo library access to select job images.",
-           "NSLocationWhenInUseUsageDescription": "BidRoom needs your location to verify Memphis service area."
+           "NSCameraUsageDescription": "LocalFix needs camera access to upload job photos.",
+           "NSPhotoLibraryUsageDescription": "LocalFix needs photo library access to select job images.",
+           "NSLocationWhenInUseUsageDescription": "LocalFix needs your location to verify Memphis service area."
          }
        },
        "extra": {
@@ -297,11 +297,11 @@ eas login
    ```
 2. Edit `.env` with production values:
    ```
-   EXPO_PUBLIC_BACKEND_URL=https://bidroom-api.onrender.com
+   EXPO_PUBLIC_BACKEND_URL=https://localfix-api.onrender.com
    EXPO_PUBLIC_SUPABASE_URL=https://[project-ref].supabase.co
    EXPO_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
    EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
-   EXPO_PUBLIC_APP_NAME=BidRoom
+   EXPO_PUBLIC_APP_NAME=LocalFix
    EXPO_PUBLIC_APP_VERSION=1.0.0
    ```
 
@@ -504,6 +504,6 @@ In your iOS app:
 
 ---
 
-**🚀 You're ready to launch BidRoom in Memphis!**
+**🚀 You're ready to launch LocalFix in Memphis!**
 
 For questions or issues, refer to the troubleshooting section or check the official documentation links above.

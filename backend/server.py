@@ -81,6 +81,16 @@ ALLOWED_SERVICE_ZIPS = [
     '30728', '30735', '30740', '30755', '30756', '30161',
 ]
 
+# Bidding Time Limit Constants (in hours, except 7_days which is in days)
+BIDDING_TIME_LIMITS = {
+    'immediate_no_limit': None,
+    '5_hours': timedelta(hours=5),
+    '12_hours': timedelta(hours=12),
+    '24_hours': timedelta(hours=24),
+    '48_hours': timedelta(hours=48),
+    '7_days': timedelta(days=7),
+}
+
 # Create FastAPI app
 app = FastAPI(title="LocalFix API")
 api_router = APIRouter(prefix="/api")
@@ -133,6 +143,7 @@ class JobCreate(BaseModel):
     description: str
     trade: str
     address: dict  # {street, city, state, zip}
+    bidding_time_limit: str = 'immediate_no_limit'  # Time limit for accepting bids
 
 class BidRoomCreate(BaseModel):
     job_id: str
@@ -188,6 +199,23 @@ def calculate_platform_fee(amount: float) -> float:
     """Calculate platform fee: 5% capped at $250"""
     fee = amount * PLATFORM_FEE_PERCENT
     return min(fee, PLATFORM_FEE_CAP)
+
+def compute_bidding_ends_at(bidding_time_limit: str) -> Optional[datetime]:
+    """Compute bidding_ends_at based on the time limit option"""
+    if bidding_time_limit not in BIDDING_TIME_LIMITS:
+        raise ValueError(f"Invalid bidding_time_limit: {bidding_time_limit}")
+    
+    time_delta = BIDDING_TIME_LIMITS.get(bidding_time_limit)
+    if time_delta is None:
+        return None  # immediate_no_limit means no cutoff
+    
+    return datetime.utcnow() + time_delta
+
+def is_bidding_expired(job) -> bool:
+    """Check if bidding window has expired for a job"""
+    if not hasattr(job, 'bidding_ends_at') or job.bidding_ends_at is None:
+        return False  # No limit set, bidding never expires
+    return datetime.utcnow() > job.bidding_ends_at
 
 # ============================================================================
 # AUTHENTICATION ENDPOINTS

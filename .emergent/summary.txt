@@ -1,218 +1,180 @@
 <analysis>
+<original_problem_statement>
+The user is building a mobile app called LocalFix for the Memphis, TN area. It's a local services marketplace where homeowners post jobs and contractors compete in live, timed bidding rooms.
 
+The initial scope for this session was to perform a final verification of the app's rename from BidRoom to LocalFix and then prepare for deployment. During the session, the user expanded the scope to include:
+1.  Adding Fayette County ZIP codes to the service area, expanding from Memphis-only to Greater Memphis.
+2.  Adding two new contractor trade categories: painting and general_handyman.
+3.  Generating, verifying, and repeatedly hardening all production deployment artifacts, including the master SQL schema, environment variable templates, and deployment documentation.
+4.  Exporting the entire code-frozen repository for the user to deploy manually.
+</original_problem_statement>
+<User's_preferred_language>
+English
+</User's_preferred_language>
+<what_currently_exists?>
+A full-stack application with a React Native (Expo) frontend and a Python (FastAPI) backend. The database schema for PostgreSQL is fully defined and has been repeatedly refined for production deployment. The codebase is considered code-frozen and ready for a first-time production deployment. All necessary artifacts, including the master SQL migration script, deployment guide, and environment variable templates, have been created and validated.
+</what_currently_exists?>
+<Last_working_item>
+- Last item agent was working: The agent was in the middle of executing the user's request to export the entire codebase as a series of copy-pasteable file blocks. This was to enable the user to recreate the project locally for manual deployment to Supabase and Render/Railway.
+- Status: IN PROGRESS
+- Agent Testing Done: N/A
+- Which testing method agent to use? N/A (This is a file export task, not a code change that requires testing.)
+- User Testing Done: N/A
+</Last_working_item>
+<All_Pending/In_progress_Issue_list>
+  Issue 1: (P0) Complete the codebase export.
+  
+  Issues Detail:
+  - Issue 1: 
+     - Attempted fixes: The agent started the export process, delivering the files in chunks across multiple messages as requested. It successfully delivered 5 out of 6 planned messages but was interrupted before sending the final one.
+     - Next debug checklist: 
+        1. Identify the remaining files that have not been exported. Based on the last message, these are: , , and .
+        2. Create a new message block labeled Message 6 of 6.
+        3. Output the full contents of  inside a code block.
+        4. Output the full contents of  inside a code block.
+        5. Output the full contents of  inside a code block.
+        6. Conclude with a confirmation that the export is complete.
+     - Why fix this issue and what will be achieved with the fix? The user explicitly requested the full codebase to proceed with manual deployment. Completing this task is essential to unblock the user and finish the current job.
+     - Status: IN PROGRESS
+     - Is recurring issue? N
+     - Should Test frontend/backend/both after fix? No, this is a file export, not a code change.
+     - Blocked on other issue: None
 
-📌 Project Handoff Summary — LocalFix (formerly BidRoom)
+</All_Pending/In_progress_Issue_list>
+<In_progress_Task_List>
+  Task 1: (P0) Complete the full codebase export for the user.
+ 
+ Task Detail:
+  - Task 1: 
+     - Where to resume: The agent needs to send the final message (Message 6 of 6) containing the remaining backend files: , , and . The previous messages have already set the format.
+     - What will be achieved with this? This will fulfill the user's final request and provide them with all the necessary code to deploy the application.
+     - Status: IN PROGRESS
+     - Should Test frontend/backend/both after fix? No.
+     - Blocked on something: None.
+</In_progress_Task_List>
+<Upcoming_and_Future_Tasks>
+    Upcoming Tasks:
+    - (P0) Assist user with manual deployment. The user will create Supabase/Render accounts and deploy the code. The agent's role is to stand by to help run verification commands (smoke tests) against the live backend URL once the user provides it.
+        -  
+        -  
+        -  
 
-🧭 Purpose of This Conversation
+    Future Tasks:
+    - E2E testing on the staging/production environment.
+    - Stripe webhook configuration and testing.
+    - Implementation of an admin dashboard for contractor verification.
+</Upcoming_and_Future_Tasks>
+<Completed_work_in_this_session>
+- List of all completed tasks with file and method name:
+  - **Rename Verification:** Verified that all user-facing BidRoom text was replaced with LocalFix, while correctly preserving technical identifiers. (, )
+  - **Geographic Expansion:** Added Fayette County ZIP codes to the allowlist and updated all relevant UI copy from Memphis-only to Greater Memphis area. (, , )
+  - **Feature Expansion:** Added two new service trades (painting, general_handyman) across the full stack, including the database schema, ORM, and frontend UI. (, , , , )
+  - **Database Schema Hardening:** Created and refined the master database migration script () to be production-ready. This involved:
+    - Aligning PostgreSQL ENUM type names (e.g., ) with SQLAlchemy's default naming convention.
+    - Implementing secure, deny-by-default Row-Level Security (RLS) policies suitable for a backend-only database access pattern.
+    - Making the  seed data insertion idempotent using .
+  - **Deployment Documentation:** Created and significantly refined  with corrected commands, environment variable templates, and critical instructions (e.g., using Supabase's direct DB URI instead of the pooler).
+  - **Artifact Generation:** Generated and provided final, copy-paste ready artifacts for deployment, including the full SQL schema, storage policies, Render commands, and environment variable templates.
+- Recently completed:
+  - Finalized production deployment artifacts.
+  - Corrected and hardened Supabase RLS policies.
+  - Made database seed script idempotent.
+</Completed_work_in_this_session>
+<Earlier_issues_found/mentioned_but_not_fixed>
+   - None. All issues identified during this session, primarily by the user providing feedback on agent-generated artifacts, were addressed and fixed.
+</Earlier_issues_found/mentioned_but_not_fixed>
+<Known_issue_recurrence_from_previous_fork>
+  - Issue recurrence in previous fork: None mentioned in the initial handoff.
+  - Recurrence count: 0
+  - Status: NOT STARTED
+</Known_issue_recurrence_from_previous_fork>
+<Code_Architecture>
 
-This discussion exists to complete final verification of the app rename from “BidRoom” to “LocalFix” and then hand off cleanly into deployment.
-No new features, refactors, or architecture changes should be introduced in this thread.
-
-⸻
-
-🏗️ Original Problem Statement
-
-The user is building an iOS-first mobile app called “LocalFix” (originally “BidRoom”) for the Memphis, TN area.
-
-LocalFix is a local services marketplace where homeowners post small jobs and contractors compete in live, timed bidding rooms.
-
-⸻
-
-📦 Product Requirements (Locked)
-
-Core Product
-	•	User Roles: Homeowner, Contractor, Admin (web dashboard later)
-	•	Primary Feature:
-Live, timed bid rooms (5 / 10 / 15 minutes)
-	•	Server-authoritative countdown
-	•	Real-time bid updates (Socket.IO)
-	•	Limited participants (2–8 contractors)
-
-Business Model
-	•	Pay-per-win
-	•	Contractors pay a 10% platform fee, capped at 00
-	•	Fee is charged only when hired
-
-Payments
-	•	Stripe integration required
-	•	Flow:
-	1.	Authorize payment when contractor is hired
-	2.	Capture payment on job completion
-	3.	Payout to contractor via Stripe Connect
-	•	Stripe integration must be “ready for keys” (keys not provided yet)
-
-⸻
-
-🧑‍💻 Tech Stack (Non-Negotiable)
-	•	Frontend: Expo + React Native (expo-router)
-	•	Backend: FastAPI (Python)
-	•	Database: PostgreSQL
-	•	Supabase planned for:
-	•	Auth
-	•	Database
-	•	Storage
-	•	Real-time: Socket.IO
-	•	Rejected explicitly: MongoDB, Emergent-hosted deployment
-
-⸻
-
-📍 Geographic & Business Constraints
-	•	Launch city: Memphis, TN only
-	•	Launch trades limited to:
-	•	Plumbing
-	•	Electrical
-	•	Lawn / Landscaping
-
-⸻
-
-🛡️ Legal & Compliance Requirements
-	•	Mandatory acceptance of:
-	•	Terms of Service
-	•	Privacy Policy
-	•	Contractor responsibility acknowledgment
-	•	Marketplace disclaimer:
-	•	Platform does not provide contracting services
-	•	Contractors are independent third parties
-	•	Legal acceptance is:
-	•	Enforced in UI
-	•	Logged in backend
-
-⸻
-
-🚚 Deployment Requirements
-	•	Database: Supabase (PostgreSQL)
-	•	Backend hosting: Render or Railway
-	•	Emergent deployment: ❌ Explicitly rejected
-	•	Deployment guide: /app/DEPLOYMENT.md is the source of truth
-
-⸻
-
-🎨 Branding Requirement (Critical)
-
-The app has been renamed from “BidRoom” to “LocalFix”.
-
-Must Be Updated
-	•	All user-facing text
-	•	App configuration (app.json)
-	•	Environment variables
-	•	Legal documents
-	•	README / DEPLOYMENT docs
-	•	API root message / API docs title
-
-Must NOT Be Changed (Intentional & Locked)
-
-These are technical identifiers and must remain unchanged for stability:
-	•	Database table names
-	•	SQL enums
-	•	API routes (e.g. /api/bid-rooms)
-	•	TypeScript interfaces (BidRoom)
-	•	Function names (createBidRoom, joinBidRoom)
-	•	WebSocket event names
-
-⸻
-
-🧩 What Currently Exists
-
-Backend
-	•	FastAPI server with:
-	•	Auth (register/login)
-	•	Job management
-	•	Live bid rooms via Socket.IO
-	•	SQLAlchemy ORM models
-	•	Fails fast if DATABASE_URL is missing (intentional)
-
-Database
-	•	Full PostgreSQL schema defined in:
-	•	/app/backend/database.py
-	•	/app/backend/migrations/001_initial_schema.sql
-	•	Migration is ready to run in Supabase
-
-Frontend
-	•	Expo / React Native app using expo-router
-	•	Auth, home, and job-posting screens scaffolded
-	•	Centralized API service
-	•	Zustand-based state management
-	•	Platform-safe token storage fixed
-(resolved window is not defined bug)
-
-Legal Framework
-	•	Placeholder legal documents created
-	•	Backend endpoints to log acceptance
-	•	Registration UI enforces acceptance
-
-Deployment Prep
-	•	.env.example files (frontend + backend)
-	•	eas.json configured
-	•	DEPLOYMENT.md written
-
-Health
-	•	expo-doctor: 17 / 17 checks passing
-
-⸻
-
-🧪 Current Status
-	•	Rename: Mostly complete
-	•	Remaining work: Final verification sweep
-	•	Deployment: Not started yet (by design)
-
-⸻
-
-🔥 P0 Issue — Final Verification of Rename
-
-Goal
-
-Ensure no user-facing “BidRoom” references remain anywhere in the project.
-
-What Has Been Done
-	•	Multi-step search-and-replace across:
-	•	Frontend UI
-	•	Backend API messages
-	•	Legal docs
-	•	README / DEPLOYMENT.md
-	•	Technical identifiers intentionally left unchanged
-
-What Still Needs to Happen (ONLY THIS)
-
-✅ Next Action — Do This Only
-
-1. Run:
-   grep -R BidRoom /app/frontend/app /app/frontend/src /app/backend 2>/dev/null
-
-2. Review results:
-   - Fix ONLY user-facing text (comments, titles, docs)
-   - Do NOT rename technical identifiers
-
-3. Run:
-   cd /app/frontend && npx expo-doctor@latest
-
-4. Confirm output:
-   17/17 checks passed
-
-👉 Stop after this and report results. Do NOT proceed to deployment yet.
-
-⸻
-
-🚀 What Comes Next (After Rename Verification)
-
-Immediate Next Phase (P0)
-	•	Create Supabase project
-	•	Run SQL migration
-	•	Configure storage bucket (job-media)
-	•	Deploy backend to Render or Railway
-	•	Verify /api/health
-
-Later Phases
-	•	E2E testing on staging
-	•	Stripe webhook configuration
-	•	Admin dashboard for contractor verification
-
-⸻
-
-🧠 Critical Instructions for Any Agent
-	•	Follow user commands exactly
-	•	Do not introduce new features or refactors
-	•	Do not use Emergent deployment
-	•	Respect the distinction between branding text and technical identifiers
-	•	After rename verification, deployment is the next major milestone
-
+</Code_Architecture>
+<Key_Technical_Concepts>
+- **Frontend:** React Native, Expo, Expo Router (file-based routing), Zustand (state management),  (token storage).
+- **Backend:** Python, FastAPI, Socket.IO (for real-time bid rooms).
+- **Database:** PostgreSQL, managed via SQLAlchemy ORM. The schema is defined in  for deployment.
+- **Deployment Target:** Supabase for Database, Auth, and Storage; Render or Railway for backend hosting.
+- **Authentication:** JWT-based, with tokens generated by the FastAPI backend.
+- **Database Security:** Row-Level Security (RLS) is enabled on all tables with a deny-by-default policy, as the backend connects with a superuser role () that bypasses RLS.
+</Key_Technical_Concepts>
+<key_DB_schema>
+  - **users**: {id, role, phone, email, name, auth_user_id}
+  - **contractors**: {id, user_id, business_name, trades, availability_status, verification_status}
+  - **jobs**: {id, homeowner_id, title, description, trade, memphis_address, status}
+  - **bid_rooms**: {id, job_id, duration_minutes, status, started_at, ends_at}
+  - **bid_room_participants**: {room_id, contractor_id, status}
+  - **bids**: {id, room_id, contractor_id, amount, is_current}
+  - **bid_events**: {id, room_id, contractor_id, amount, event_type}
+  - **contracts**: {id, job_id, contractor_id, hired_amount, status}
+  - **payments**: {id, contract_id, amount, platform_fee_amount, stripe_payment_intent_id}
+  - **messages**: {id, job_id, sender_id, content}
+  - **legal_agreements**: {id, user_id, agreement_type, version}
+  - **contractor_documents**: {id, contractor_id, doc_type, storage_url}
+  - **platform_config**: {id, memphis_zip_codes, available_trades} (singleton config table)
+</key_DB_schema>
+<changes_in_tech_stack>
+  - No changes in the core tech stack. The stack remains Expo + FastAPI + PostgreSQL.
+</changes_in_tech_stack>
+<All_files_of_reference>
+1.  ****: The master, production-ready SQL script for creating the entire database schema on a fresh Supabase project. It has been heavily refined for correctness (enum names, RLS policies, idempotent seed data).
+2.  ****: The comprehensive guide for the user to manually deploy the application to Supabase and Render/Railway. It includes all necessary commands, settings, and environment variables.
+3.  ****: The SQLAlchemy ORM models. The enum definitions here were the source of truth for correcting the  file.
+4.  ****: The main FastAPI application file containing all API endpoints and Socket.IO logic.
+5.  ****: The frontend screen for posting jobs, which was updated to include new trades and ZIP code validation logic.
+6.  ****: An additive migration script to update an existing database with the new trade categories.
+</All_files_of_reference>
+<Areas_that_need_refactoring>
+- None. The user explicitly requested a code freeze and no refactoring. The codebase is considered final for the first production deployment.
+</Areas_that_need_refactoring>
+<key_api_endpoints>
+- 
+- 
+- 
+- 
+- 
+- 
+</key_api_endpoints>
+<Critical_Info_for_New_Agent>
+- **DO NOT MODIFY CODE:** The codebase is considered frozen and ready for production deployment. Do not suggest or implement any new features, refactors, or fixes unless explicitly requested by the user.
+- **USER IS DRIVING DEPLOYMENT:** The agent's role is to provide the requested artifacts and assist with verification. The user is technically proficient and will perform the actual deployment steps on Supabase and Render/Railway.
+- **FOLLOW INSTRUCTIONS EXACTLY:** The user has provided very specific, detailed instructions and corrections throughout the session. Adhere to them precisely.
+- **USE FINAL ARTIFACTS:** The SQL schema () and deployment guide () have been through multiple rounds of hardening. Use the final versions provided in the last messages as the single source of truth. Do not attempt to regenerate them.
+- **CONTINUE THE EXPORT:** The immediate next action is to complete the file export task that was in progress.
+</Critical_Info_for_New_Agent>
+<documents_created_in_this_job>
+- 
+- All other key documents (, ) existed previously but were heavily modified and finalized in this session.
+</documents_created_in_this_job>
+<Last_10_User_Messages_and_any_pending_HUMAN_messages>
+1.  **User Request:** Lock in final production artifacts, confirm SQL details, and re-output all final copy/paste blocks (SQL, storage policies, env vars, commands) along with a do-this-next checklist. (Completed)
+2.  **User Request:** Fix the Supabase SQL RLS policies to be more secure and minimal: keep  on  for the user, but  all other operations on all tables by default. (Completed)
+3.  **User Request:** Output the finalized, production-ready artifacts for Supabase and Render, confirming the code is frozen. (Completed)
+4.  **User Request:** Make the  seed in the SQL migration rerun-safe by changing the  to an  (). (Completed)
+5.  **User Request:** Export the complete codebase as a series of copy-pasteable file blocks, chunked into multiple messages, to allow local recreation for deployment. (In Progress)
+6.  **User Request:** Continue the file export from where the previous message was cut off. (Pending)
+</Last_10_User_Messages_and_any_pending_HUMAN_messages>
+<Project_Health_Check>
+- **Working:** The entire application is considered ready for production deployment. All features are implemented, and artifacts are finalized.
+- **Broken:** Nothing is broken.
+- **Mocked:** Stripe integration is present but uses placeholder keys. It is ready for keys.
+</Project_Health_Check>
+<3rd_Party_Integrations>
+- **Supabase (PostgreSQL, Auth, Storage):** Core to the application. Requires user-provided keys (, , ).
+- **Stripe (Payments):** Integrated but not fully configured. Requires user-provided API keys.
+- **Render / Railway:** Target deployment platforms for the backend.
+</3rd_Party_Integrations>
+<Testing_status>
+  - Testing agent used after significant changes: NO
+  - Troubleshoot agent used after agent stuck in loop: NO
+  - Test files created: []
+  - Known regressions: []
+</Testing_status>
+<Credentials_to_test_flow>
+N/A. The user will provide all necessary credentials for Supabase and Stripe during the manual deployment process.
+</Credentials_to_test_flow>
+<What_agent_forgot_to_execute>
+The agent did not fully complete the last user request to export the entire codebase. It was interrupted mid-process and needs to send the final message containing the remaining files.
+</What_agent_forgot_to_execute>
 </analysis>

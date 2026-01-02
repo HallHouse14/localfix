@@ -45,7 +45,7 @@ index fed5c20..e69de29 100644
 --index 14cc8a2..8f6f5b4 100644
 ----- a/frontend/.env
 --+++ b/frontend/.env
---@@ -3,5 +3,5 @@ EXPO_PUBLIC_BACKEND_URL=https://localfix-preview.preview.emergentagent.com
+--@@ -3,5 +3,5 @@ EXPO_PUBLIC_BACKEND_URL=https://handyman-bidding.preview.emergentagent.com
 -- EXPO_PUBLIC_SUPABASE_URL=
 -- EXPO_PUBLIC_SUPABASE_ANON_KEY=
 -- EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder

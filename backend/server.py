@@ -1047,6 +1047,14 @@ async def submit_bid(sid, data):
         if room.status != BidRoomStatus.ACTIVE:
             raise ValueError("Room is not active")
         
+        # Check if bidding window has expired for the job
+        job = room.job
+        if is_bidding_expired(job):
+            await sio.emit('bid_error', {
+                'message': 'Bidding window has closed for this job'
+            }, room=sid)
+            return
+        
         # Check soft freeze (last 20 seconds - warning only)
         time_remaining = (room.ends_at - datetime.utcnow()).total_seconds()
         is_soft_freeze = time_remaining <= 20

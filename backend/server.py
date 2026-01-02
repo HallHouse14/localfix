@@ -71,6 +71,16 @@ JWT_SECRET = os.getenv("JWT_SECRET", "change-me-in-production")
 JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 JWT_EXPIRATION_HOURS = int(os.getenv("JWT_EXPIRATION_HOURS", "24"))
 
+# Platform Fee Configuration
+PLATFORM_FEE_PERCENT = 0.05  # 5%
+PLATFORM_FEE_CAP = 250  # Maximum $250 per transaction
+
+# Allowed Service Area ZIP Codes
+ALLOWED_SERVICE_ZIPS = [
+    '30701', '30705', '30710', '30719', '30720', '30721', '30722',
+    '30728', '30735', '30740', '30755', '30756', '30161',
+]
+
 # Create FastAPI app
 app = FastAPI(title="LocalFix API")
 api_router = APIRouter(prefix="/api")
@@ -170,17 +180,14 @@ def get_current_user(token: str = None) -> dict:
         raise HTTPException(status_code=401, detail="Not authenticated")
     return decode_token(token)
 
-def validate_memphis_zip(zip_code: str, db: Session) -> bool:
-    """Validate if zip code is in Greater Memphis area (Shelby + Fayette Counties)"""
-    config = db.query(PlatformConfig).filter_by(id="default").first()
-    if not config:
-        return False
-    return zip_code in config.memphis_zip_codes
+def validate_service_area_zip(zip_code: str) -> bool:
+    """Validate if zip code is in the approved service area"""
+    return zip_code in ALLOWED_SERVICE_ZIPS
 
 def calculate_platform_fee(amount: float) -> float:
-    """Calculate platform fee: 10% capped at $200"""
-    fee = amount * 0.10
-    return min(fee, 200.0)
+    """Calculate platform fee: 5% capped at $250"""
+    fee = amount * PLATFORM_FEE_PERCENT
+    return min(fee, PLATFORM_FEE_CAP)
 
 # ============================================================================
 # AUTHENTICATION ENDPOINTS
@@ -405,12 +412,12 @@ async def create_job(
     if not user or user.role != UserRole.HOMEOWNER:
         raise HTTPException(status_code=403, detail="Only homeowners can post jobs")
     
-    # Validate Memphis zip code
+    # Validate service area zip code
     zip_code = job_data.address.get("zip", "")
-    if not validate_memphis_zip(zip_code, db):
+    if not validate_service_area_zip(zip_code):
         raise HTTPException(
             status_code=400,
-            detail="Jobs can only be posted in the Greater Memphis area (Shelby & Fayette Counties)"
+            detail=f"Jobs can only be posted in approved service areas. ZIP code '{zip_code}' is not in service area."
         )
     
     # Validate trade

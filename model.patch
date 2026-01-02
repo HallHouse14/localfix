@@ -1,161 +1,212 @@
-diff --git a/backend/migrations/001_initial_schema.sql b/backend/migrations/001_initial_schema.sql
-index eef1ddf..753fbb4 100644
---- a/backend/migrations/001_initial_schema.sql
-+++ b/backend/migrations/001_initial_schema.sql
-@@ -273,9 +273,13 @@ ALTER TABLE platform_config ENABLE ROW LEVEL SECURITY;
- CREATE POLICY "Users can view own data" ON users
-     FOR SELECT USING (auth.uid() = auth_user_id);
+diff --git a/backend/server.py b/backend/server.py
+index d2344a9..090e800 100644
+--- a/backend/server.py
++++ b/backend/server.py
+@@ -449,10 +449,19 @@ async def create_job(
+         )
+     
+     # Validate trade
+-    valid_trades = ["plumbing", "electrical", "lawn_landscaping"]
++    valid_trades = ["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]
+     if job_data.trade not in valid_trades:
+         raise HTTPException(status_code=400, detail="Invalid trade")
+     
++    # Validate and compute bidding_ends_at
++    if job_data.bidding_time_limit not in BIDDING_TIME_LIMITS:
++        raise HTTPException(
++            status_code=400,
++            detail=f"Invalid bidding_time_limit: {job_data.bidding_time_limit}. Valid options: {list(BIDDING_TIME_LIMITS.keys())}"
++        )
++    
++    bidding_ends_at = compute_bidding_ends_at(job_data.bidding_time_limit)
++    
+     # Create job
+     job = Job(
+         id=str(uuid.uuid4()),
+@@ -462,12 +471,19 @@ async def create_job(
+         trade=Trade(job_data.trade),
+         memphis_address=job_data.address,
+         status=JobStatus.DRAFT,
++        bidding_time_limit=job_data.bidding_time_limit,
++        bidding_ends_at=bidding_ends_at,
+     )
+     
+     db.add(job)
+     db.commit()
+     
+-    return {"id": job.id, "status": job.status.value}
++    return {
++        "id": job.id,
++        "status": job.status.value,
++        "bidding_time_limit": job.bidding_time_limit,
++        "bidding_ends_at": job.bidding_ends_at.isoformat() if job.bidding_ends_at else None,
++    }
  
---- Deny-by-default policies for all tables (prevents accidental Supabase client exposure)
-+-- Users: deny INSERT/UPDATE/DELETE (no SELECT deny - covered by above policy)
-+CREATE POLICY "Deny insert users" ON users FOR INSERT WITH CHECK (false);
-+CREATE POLICY "Deny update users" ON users FOR UPDATE USING (false) WITH CHECK (false);
-+CREATE POLICY "Deny delete users" ON users FOR DELETE USING (false);
-+
-+-- Deny-by-default policies for all other tables (prevents accidental Supabase client exposure)
- -- Backend (postgres role) bypasses these; only affects Supabase JS client calls
--CREATE POLICY "Deny all users" ON users FOR ALL USING (false) WITH CHECK (false);
- CREATE POLICY "Deny all contractors" ON contractors FOR ALL USING (false) WITH CHECK (false);
- CREATE POLICY "Deny all contractor_documents" ON contractor_documents FOR ALL USING (false) WITH CHECK (false);
- CREATE POLICY "Deny all jobs" ON jobs FOR ALL USING (false) WITH CHECK (false);
+ @api_router.get("/jobs/{job_id}")
+ async def get_job(job_id: str, token: str, db: Session = Depends(get_db)):
 diff --git a/model.patch b/model.patch
-index fed5c20..e69de29 100644
+index cf52774..e69de29 100644
 --- a/model.patch
 +++ b/model.patch
-@@ -1,136 +0,0 @@
--diff --git a/frontend/.env.example b/frontend/.env.example
--index 96f0e82..055a39b 100644
----- a/frontend/.env.example
--+++ b/frontend/.env.example
--@@ -13,7 +13,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
-- EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+@@ -1,161 +0,0 @@
+-diff --git a/backend/migrations/001_initial_schema.sql b/backend/migrations/001_initial_schema.sql
+-index eef1ddf..753fbb4 100644
+---- a/backend/migrations/001_initial_schema.sql
+-+++ b/backend/migrations/001_initial_schema.sql
+-@@ -273,9 +273,13 @@ ALTER TABLE platform_config ENABLE ROW LEVEL SECURITY;
+- CREATE POLICY "Users can view own data" ON users
+-     FOR SELECT USING (auth.uid() = auth_user_id);
 - 
-- # App Configuration
---EXPO_PUBLIC_APP_NAME=BidRoom
--+EXPO_PUBLIC_APP_NAME=LocalFix
-- EXPO_PUBLIC_APP_VERSION=1.0.0
-- 
-- # Expo Tunnel Configuration (for local development only)
+---- Deny-by-default policies for all tables (prevents accidental Supabase client exposure)
+-+-- Users: deny INSERT/UPDATE/DELETE (no SELECT deny - covered by above policy)
+-+CREATE POLICY "Deny insert users" ON users FOR INSERT WITH CHECK (false);
+-+CREATE POLICY "Deny update users" ON users FOR UPDATE USING (false) WITH CHECK (false);
+-+CREATE POLICY "Deny delete users" ON users FOR DELETE USING (false);
+-+
+-+-- Deny-by-default policies for all other tables (prevents accidental Supabase client exposure)
+- -- Backend (postgres role) bypasses these; only affects Supabase JS client calls
+--CREATE POLICY "Deny all users" ON users FOR ALL USING (false) WITH CHECK (false);
+- CREATE POLICY "Deny all contractors" ON contractors FOR ALL USING (false) WITH CHECK (false);
+- CREATE POLICY "Deny all contractor_documents" ON contractor_documents FOR ALL USING (false) WITH CHECK (false);
+- CREATE POLICY "Deny all jobs" ON jobs FOR ALL USING (false) WITH CHECK (false);
 -diff --git a/model.patch b/model.patch
--index 3fc0597..e69de29 100644
+-index fed5c20..e69de29 100644
 ---- a/model.patch
 -+++ b/model.patch
--@@ -1,118 +0,0 @@
---diff --git a/frontend/.env b/frontend/.env
---index 14cc8a2..8f6f5b4 100644
------ a/frontend/.env
---+++ b/frontend/.env
---@@ -3,5 +3,5 @@ EXPO_PUBLIC_BACKEND_URL=https://handyman-bidding.preview.emergentagent.com
--- EXPO_PUBLIC_SUPABASE_URL=
--- EXPO_PUBLIC_SUPABASE_ANON_KEY=
--- EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder
+-@@ -1,136 +0,0 @@
+--diff --git a/frontend/.env.example b/frontend/.env.example
+--index 96f0e82..055a39b 100644
+----- a/frontend/.env.example
+--+++ b/frontend/.env.example
+--@@ -13,7 +13,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+-- EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+-- 
+-- # App Configuration
 ---EXPO_PUBLIC_APP_NAME=BidRoom
 --+EXPO_PUBLIC_APP_NAME=LocalFix
 -- EXPO_PUBLIC_APP_VERSION=1.0.0
+-- 
+-- # Expo Tunnel Configuration (for local development only)
 --diff --git a/model.patch b/model.patch
---index 04a1f33..e69de29 100644
+--index 3fc0597..e69de29 100644
 ----- a/model.patch
 --+++ b/model.patch
---@@ -1,102 +0,0 @@
+--@@ -1,118 +0,0 @@
+---diff --git a/frontend/.env b/frontend/.env
+---index 14cc8a2..8f6f5b4 100644
+------ a/frontend/.env
+---+++ b/frontend/.env
+---@@ -3,5 +3,5 @@ EXPO_PUBLIC_BACKEND_URL=https://handyman-bidding.preview.emergentagent.com
+--- EXPO_PUBLIC_SUPABASE_URL=
+--- EXPO_PUBLIC_SUPABASE_ANON_KEY=
+--- EXPO_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_placeholder
+----EXPO_PUBLIC_APP_NAME=BidRoom
+---+EXPO_PUBLIC_APP_NAME=LocalFix
+--- EXPO_PUBLIC_APP_VERSION=1.0.0
 ---diff --git a/model.patch b/model.patch
----index 328b1df..e69de29 100644
+---index 04a1f33..e69de29 100644
 ------ a/model.patch
 ---+++ b/model.patch
----@@ -1,97 +0,0 @@
+---@@ -1,102 +0,0 @@
 ----diff --git a/model.patch b/model.patch
-----index 37b82d6..e69de29 100644
+----index 328b1df..e69de29 100644
 ------- a/model.patch
 ----+++ b/model.patch
-----@@ -1,92 +0,0 @@
+----@@ -1,97 +0,0 @@
 -----diff --git a/model.patch b/model.patch
------index e680ead..e69de29 100644
+-----index 37b82d6..e69de29 100644
 -------- a/model.patch
 -----+++ b/model.patch
------@@ -1,87 +0,0 @@
+-----@@ -1,92 +0,0 @@
 ------diff --git a/model.patch b/model.patch
-------index d6f7a02..e69de29 100644
+------index e680ead..e69de29 100644
 --------- a/model.patch
 ------+++ b/model.patch
-------@@ -1,82 +0,0 @@
--------diff --git a/frontend/app/auth/register.tsx b/frontend/app/auth/register.tsx
--------index bd627b4..a66bbdf 100644
----------- a/frontend/app/auth/register.tsx
--------+++ b/frontend/app/auth/register.tsx
--------@@ -13,8 +13,10 @@ import {
--------   ActivityIndicator,
-------- } from 'react-native';
-------- import { useRouter } from 'expo-router';
--------+import { Ionicons } from '@expo/vector-icons';
-------- import { useAuth } from '../../src/contexts/AuthContext';
-------- import { UserRole } from '../../src/types';
--------+import { api } from '../../src/services/api';
-------- 
-------- export default function RegisterScreen() {
--------   const router = useRouter();
--------@@ -333,4 +335,53 @@ const styles = StyleSheet.create({
--------     color: '#007AFF',
--------     fontWeight: '600',
--------   },
--------+  legalSection: {
--------+    marginTop: 20,
--------+    gap: 16,
--------+  },
--------+  legalTitle: {
--------+    fontSize: 16,
--------+    fontWeight: '600',
--------+    color: '#333',
--------+    marginBottom: 8,
--------+  },
--------+  disclaimerBox: {
--------+    backgroundColor: '#FFF3CD',
--------+    borderColor: '#FFEAA7',
--------+    borderWidth: 1,
--------+    borderRadius: 8,
--------+    padding: 12,
--------+    marginBottom: 16,
--------+  },
--------+  disclaimerText: {
--------+    fontSize: 14,
--------+    color: '#856404',
--------+    lineHeight: 20,
--------+  },
--------+  checkboxRow: {
--------+    flexDirection: 'row',
--------+    alignItems: 'center',
--------+    gap: 12,
--------+    marginBottom: 12,
--------+  },
--------+  checkbox: {
--------+    width: 20,
--------+    height: 20,
--------+    borderWidth: 2,
--------+    borderColor: '#E5E5E5',
--------+    borderRadius: 4,
--------+    justifyContent: 'center',
--------+    alignItems: 'center',
--------+    backgroundColor: '#FFF',
--------+  },
--------+  checkboxChecked: {
--------+    backgroundColor: '#007AFF',
--------+    borderColor: '#007AFF',
--------+  },
--------+  checkboxLabel: {
--------+    flex: 1,
--------+    fontSize: 14,
--------+    color: '#333',
--------+    lineHeight: 20,
--------+  },
-------- });
--------diff --git a/frontend/src/services/api.ts b/frontend/src/services/api.ts
--------index 8e4fbf1..ce813a2 100644
----------- a/frontend/src/services/api.ts
--------+++ b/frontend/src/services/api.ts
--------@@ -200,7 +200,7 @@ class ApiService {
--------     });
--------   }
-------- 
---------  async def completeContract(contractId: string) {
--------+  async completeContract(contractId: string) {
--------     return this.request(`/contracts/${contractId}/complete`, {
--------       method: 'POST',
--------       body: JSON.stringify({}),
+------@@ -1,87 +0,0 @@
+-------diff --git a/model.patch b/model.patch
+-------index d6f7a02..e69de29 100644
+---------- a/model.patch
+-------+++ b/model.patch
+-------@@ -1,82 +0,0 @@
+--------diff --git a/frontend/app/auth/register.tsx b/frontend/app/auth/register.tsx
+--------index bd627b4..a66bbdf 100644
+----------- a/frontend/app/auth/register.tsx
+--------+++ b/frontend/app/auth/register.tsx
+--------@@ -13,8 +13,10 @@ import {
+--------   ActivityIndicator,
+-------- } from 'react-native';
+-------- import { useRouter } from 'expo-router';
+--------+import { Ionicons } from '@expo/vector-icons';
+-------- import { useAuth } from '../../src/contexts/AuthContext';
+-------- import { UserRole } from '../../src/types';
+--------+import { api } from '../../src/services/api';
+-------- 
+-------- export default function RegisterScreen() {
+--------   const router = useRouter();
+--------@@ -333,4 +335,53 @@ const styles = StyleSheet.create({
+--------     color: '#007AFF',
+--------     fontWeight: '600',
+--------   },
+--------+  legalSection: {
+--------+    marginTop: 20,
+--------+    gap: 16,
+--------+  },
+--------+  legalTitle: {
+--------+    fontSize: 16,
+--------+    fontWeight: '600',
+--------+    color: '#333',
+--------+    marginBottom: 8,
+--------+  },
+--------+  disclaimerBox: {
+--------+    backgroundColor: '#FFF3CD',
+--------+    borderColor: '#FFEAA7',
+--------+    borderWidth: 1,
+--------+    borderRadius: 8,
+--------+    padding: 12,
+--------+    marginBottom: 16,
+--------+  },
+--------+  disclaimerText: {
+--------+    fontSize: 14,
+--------+    color: '#856404',
+--------+    lineHeight: 20,
+--------+  },
+--------+  checkboxRow: {
+--------+    flexDirection: 'row',
+--------+    alignItems: 'center',
+--------+    gap: 12,
+--------+    marginBottom: 12,
+--------+  },
+--------+  checkbox: {
+--------+    width: 20,
+--------+    height: 20,
+--------+    borderWidth: 2,
+--------+    borderColor: '#E5E5E5',
+--------+    borderRadius: 4,
+--------+    justifyContent: 'center',
+--------+    alignItems: 'center',
+--------+    backgroundColor: '#FFF',
+--------+  },
+--------+  checkboxChecked: {
+--------+    backgroundColor: '#007AFF',
+--------+    borderColor: '#007AFF',
+--------+  },
+--------+  checkboxLabel: {
+--------+    flex: 1,
+--------+    fontSize: 14,
+--------+    color: '#333',
+--------+    lineHeight: 20,
+--------+  },
+-------- });
+--------diff --git a/frontend/src/services/api.ts b/frontend/src/services/api.ts
+--------index 8e4fbf1..ce813a2 100644
+----------- a/frontend/src/services/api.ts
+--------+++ b/frontend/src/services/api.ts
+--------@@ -200,7 +200,7 @@ class ApiService {
+--------     });
+--------   }
+-------- 
+---------  async def completeContract(contractId: string) {
+--------+  async completeContract(contractId: string) {
+--------     return this.request(`/contracts/${contractId}/complete`, {
+--------       method: 'POST',
+--------       body: JSON.stringify({}),

@@ -78,3 +78,18 @@ agenthub/agents/youtube/db
 
 # Mobile development
 android-sdk/ 
+# Environment files - ensure all .env are excluded
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+**/.env
+**/.env.local
+**/.env.development
+**/.env.production
+
+# Secrets
+*.key
+*.pem
+*secret*

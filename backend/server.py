@@ -321,7 +321,7 @@ async def create_contractor_profile(
         raise HTTPException(status_code=400, detail="Profile already exists")
     
     # Validate trades
-    valid_trades = ["plumbing", "electrical", "lawn_landscaping"]
+    valid_trades = ["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]
     for trade in profile.trades:
         if trade not in valid_trades:
             raise HTTPException(status_code=400, detail=f"Invalid trade: {trade}")

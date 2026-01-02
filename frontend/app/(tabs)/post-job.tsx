@@ -105,6 +105,7 @@ export default function PostJobScreen() {
           state,
           zip,
         },
+        bidding_time_limit: biddingTimeLimit,
       };
 
       const response = await api.createJob(jobData);

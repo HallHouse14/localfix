@@ -32,6 +32,16 @@ const ALLOWED_SERVICE_ZIPS = [
   '30728', '30735', '30740', '30755', '30756', '30161',
 ];
 
+// Bidding time limit options
+const BIDDING_TIME_LIMITS: { value: string; label: string; description: string }[] = [
+  { value: 'immediate_no_limit', label: 'Immediate (No Limit)', description: 'Accept bids anytime' },
+  { value: '5_hours', label: '5 Hours', description: 'Bids accepted for 5 hours' },
+  { value: '12_hours', label: '12 Hours', description: 'Bids accepted for 12 hours' },
+  { value: '24_hours', label: '24 Hours', description: 'Bids accepted for 1 day' },
+  { value: '48_hours', label: '48 Hours', description: 'Bids accepted for 2 days' },
+  { value: '7_days', label: '7 Days', description: 'Bids accepted for 1 week' },
+];
+
 export default function PostJobScreen() {
   const router = useRouter();
   const [title, setTitle] = useState('');
@@ -43,6 +53,7 @@ export default function PostJobScreen() {
   const [zip, setZip] = useState('');
   const [loading, setLoading] = useState(false);
   const [media, setMedia] = useState<string[]>([]);
+  const [biddingTimeLimit, setBiddingTimeLimit] = useState('24_hours');
 
   const pickImage = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();

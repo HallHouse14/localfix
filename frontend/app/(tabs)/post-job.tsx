@@ -38,8 +38,8 @@ export default function PostJobScreen() {
   const [description, setDescription] = useState('');
   const [trade, setTrade] = useState<Trade>('plumbing');
   const [street, setStreet] = useState('');
-  const [city, setCity] = useState('Memphis');
-  const [state, setState] = useState('TN');
+  const [city, setCity] = useState('');
+  const [state, setState] = useState('GA');
   const [zip, setZip] = useState('');
   const [loading, setLoading] = useState(false);
   const [media, setMedia] = useState<string[]>([]);
@@ -218,7 +218,7 @@ export default function PostJobScreen() {
                 style={styles.input}
                 value={city}
                 onChangeText={setCity}
-                editable={false}
+                placeholder="Enter city"
               />
             </View>
             <View style={[styles.inputGroup, { flex: 1 }]}>
@@ -227,7 +227,8 @@ export default function PostJobScreen() {
                 style={styles.input}
                 value={state}
                 onChangeText={setState}
-                editable={false}
+                placeholder="GA"
+                maxLength={2}
               />
             </View>
           </View>
@@ -238,7 +239,7 @@ export default function PostJobScreen() {
               style={styles.input}
               value={zip}
               onChangeText={setZip}
-              placeholder="38101"
+              placeholder="30701"
               keyboardType="number-pad"
               maxLength={5}
             />

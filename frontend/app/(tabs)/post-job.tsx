@@ -260,6 +260,42 @@ export default function PostJobScreen() {
         </View>
 
         <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Bidding Window</Text>
+          <Text style={styles.sectionDescription}>
+            Set how long contractors can submit bids for this job
+          </Text>
+          <View style={styles.timeLimitGrid}>
+            {BIDDING_TIME_LIMITS.map((option) => (
+              <TouchableOpacity
+                key={option.value}
+                style={[
+                  styles.timeLimitButton,
+                  biddingTimeLimit === option.value && styles.timeLimitButtonActive,
+                ]}
+                onPress={() => setBiddingTimeLimit(option.value)}
+              >
+                <Text
+                  style={[
+                    styles.timeLimitLabel,
+                    biddingTimeLimit === option.value && styles.timeLimitLabelActive,
+                  ]}
+                >
+                  {option.label}
+                </Text>
+                <Text
+                  style={[
+                    styles.timeLimitDesc,
+                    biddingTimeLimit === option.value && styles.timeLimitDescActive,
+                  ]}
+                >
+                  {option.description}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.section}>
           <Text style={styles.sectionTitle}>Photos (Optional)</Text>
           <TouchableOpacity style={styles.addPhotoButton} onPress={pickImage}>
             <Ionicons name="camera-outline" size={24} color="#007AFF" />

@@ -167,6 +167,8 @@ class Job(Base):
     memphis_address = Column(JSON, nullable=False)  # {street, city, state, zip}
     media_urls = Column(JSON, default=list)  # Array of Supabase Storage URLs
     status = Column(SQLEnum(JobStatus), default=JobStatus.DRAFT)
+    bidding_time_limit = Column(String, nullable=True)  # e.g., '5_hours', '24_hours', 'immediate_no_limit'
+    bidding_ends_at = Column(DateTime, nullable=True)  # Computed deadline for accepting bids
     created_at = Column(DateTime, default=datetime.utcnow)
     
     # Relationships

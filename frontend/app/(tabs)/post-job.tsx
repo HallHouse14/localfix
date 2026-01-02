@@ -131,6 +131,7 @@ export default function PostJobScreen() {
               setStreet('');
               setZip('');
               setMedia([]);
+              setBiddingTimeLimit('24_hours');
               // Navigate to home
               router.push('/(tabs)/home');
             },

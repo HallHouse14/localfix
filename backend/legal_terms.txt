@@ -40,7 +40,7 @@ LocalFix facilitates connections between homeowners and contractors but is not a
 
 4.1 Pay-Per-Win Model
 - Contractors are charged ONLY when hired for a job
-- Platform fee: 10% of contract amount, capped at $200 per job
+- Platform fee: 5% of contract amount, capped at $250 per job
 - No fees for bidding, browsing, or proposals
 
 4.2 Payment Terms
@@ -66,9 +66,9 @@ LocalFix facilitates connections between homeowners and contractors but is not a
 - Only invited contractors may join bid rooms
 - Bids are binding for the duration of the bid room
 
-7. MEMPHIS, TN SERVICE AREA
+7. SERVICE AREA
 
-LocalFix currently operates exclusively in Memphis, Tennessee metro area. Jobs must be located within approved ZIP codes. Service expansion requires Platform approval.
+LocalFix currently operates exclusively in approved service areas. Jobs must be located within approved ZIP codes. Service expansion requires Platform approval.
 
 8. DISPUTE RESOLUTION AND ARBITRATION
 

@@ -449,9 +449,18 @@ async def create_job(
         )
     
     # Validate trade
-    valid_trades = ["plumbing", "electrical", "lawn_landscaping"]
+    valid_trades = ["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]
     if job_data.trade not in valid_trades:
         raise HTTPException(status_code=400, detail="Invalid trade")
+    
+    # Validate and compute bidding_ends_at
+    if job_data.bidding_time_limit not in BIDDING_TIME_LIMITS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Invalid bidding_time_limit: {job_data.bidding_time_limit}. Valid options: {list(BIDDING_TIME_LIMITS.keys())}"
+        )
+    
+    bidding_ends_at = compute_bidding_ends_at(job_data.bidding_time_limit)
     
     # Create job
     job = Job(
@@ -462,12 +471,19 @@ async def create_job(
         trade=Trade(job_data.trade),
         memphis_address=job_data.address,
         status=JobStatus.DRAFT,
+        bidding_time_limit=job_data.bidding_time_limit,
+        bidding_ends_at=bidding_ends_at,
     )
     
     db.add(job)
     db.commit()
     
-    return {"id": job.id, "status": job.status.value}
+    return {
+        "id": job.id,
+        "status": job.status.value,
+        "bidding_time_limit": job.bidding_time_limit,
+        "bidding_ends_at": job.bidding_ends_at.isoformat() if job.bidding_ends_at else None,
+    }
 
 @api_router.get("/jobs/{job_id}")
 async def get_job(job_id: str, token: str, db: Session = Depends(get_db)):

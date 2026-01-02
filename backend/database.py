@@ -327,21 +327,18 @@ def init_db():
     
 def seed_platform_config(db):
     """Seed initial platform configuration"""
-    memphis_zips = [
-        "38101", "38103", "38104", "38105", "38106", "38107", "38108", "38109",
-        "38110", "38111", "38112", "38113", "38114", "38115", "38116", "38117",
-        "38118", "38119", "38120", "38122", "38124", "38125", "38126", "38127",
-        "38128", "38131", "38132", "38133", "38134", "38135", "38136", "38137",
-        "38138", "38139", "38141", "38145", "38148", "38152",
-        "38016", "38018", "38028", "38053", "38088"
+    # Approved service area ZIP codes
+    service_area_zips = [
+        '30701', '30705', '30710', '30719', '30720', '30721', '30722',
+        '30728', '30735', '30740', '30755', '30756', '30161',
     ]
     
     config = db.query(PlatformConfig).filter_by(id="default").first()
     if not config:
         config = PlatformConfig(
             id="default",
-            memphis_zip_codes=memphis_zips,
-            available_trades=["plumbing", "electrical", "lawn_landscaping"]
+            memphis_zip_codes=service_area_zips,
+            available_trades=["plumbing", "electrical", "lawn_landscaping", "painting", "general_handyman"]
         )
         db.add(config)
         db.commit()

@@ -360,6 +360,12 @@ const styles = StyleSheet.create({
     color: '#1A1A1A',
     marginBottom: 16,
   },
+  sectionDescription: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 12,
+    marginTop: -8,
+  },
   tradeGrid: {
     flexDirection: 'row',
     gap: 12,
@@ -458,5 +464,38 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 18,
     fontWeight: '600',
+  },
+  timeLimitGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  timeLimitButton: {
+    width: '48%',
+    backgroundColor: '#FFF',
+    borderRadius: 10,
+    padding: 12,
+    borderWidth: 2,
+    borderColor: '#E5E5E5',
+  },
+  timeLimitButtonActive: {
+    borderColor: '#007AFF',
+    backgroundColor: '#F0F8FF',
+  },
+  timeLimitLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#333',
+    marginBottom: 4,
+  },
+  timeLimitLabelActive: {
+    color: '#007AFF',
+  },
+  timeLimitDesc: {
+    fontSize: 12,
+    color: '#999',
+  },
+  timeLimitDescActive: {
+    color: '#007AFF',
   },
 });
